@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Концепт редизайна kse.kg</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Концепт новой главной КФБ: светлый институциональный стиль, бирюза из логотипа #5099A3. */
+:root{
+  --bg:#F4F6F7; --surface:#FFFFFF; --soft:#EEF3F4; --line:#E1E7E9;
+  --ink:#0F1B1E; --ink-2:#3D4B4F; --muted:#5B6A6E;
+  --teal:#2F7F8C; --teal-2:#5099A3; --teal-soft:#E3F1F3; --teal-deep:#174A54;
+  --up:#14804A; --up-soft:#E5F4EC; --down:#C2372F; --down-soft:#FBEAE8;
+  --r-lg:20px; --r-md:14px; --r-sm:10px;
+  --f:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{letter-spacing:-.02em;font-weight:600;text-wrap:balance}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+
+/* шапка */
+.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;gap:20px;height:72px}
+.logo{height:40px;width:auto;display:block}
+nav.main{display:flex;gap:4px;margin-left:8px}
+nav.main a{white-space:nowrap;padding:8px 10px;border-radius:99px;font-weight:500;font-size:14.5px;color:var(--ink-2)}
+nav.main a:hover{background:var(--soft);color:var(--ink)}
+.search{flex:1;min-width:200px;max-width:300px;white-space:nowrap;overflow:hidden;margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:99px;padding:9px 14px;color:var(--muted);font-size:14px}
+.search svg{width:16px;height:16px;flex:none}
+.lang{display:flex;gap:2px;font-size:13px;font-weight:600;color:var(--muted)}
+.lang span{padding:6px 10px;border-radius:8px}
+.lang .on{background:var(--teal-soft);color:var(--teal-deep)}
+.burger{display:none}
+
+/* бегущая строка */
+.strip{background:var(--teal-deep);color:#fff}
+.strip .wrap{display:flex;gap:28px;overflow:hidden;height:40px;align-items:center;font-size:13.5px;white-space:nowrap}
+.strip b{font-weight:600}
+.strip .p{opacity:.95;margin-left:6px}
+.strip .u{color:#7CE0A8;margin-left:6px}.strip .d{color:#FF9A92;margin-left:6px}
+.strip .lbl{opacity:1;font-size:12px}
+
+/* первый экран: рынок */
+.hero{padding:28px 0 8px}
+.hero-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.hero-h h1{font-size:34px}
+.hero-h .date{color:var(--muted);font-size:14px}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 12px}
+.status i{width:8px;height:8px;border-radius:50%;background:#C9D2D4}
+.grid-hero{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px}
+.k{font-size:13px;color:var(--muted);font-weight:500;display:flex;align-items:center;gap:6px}
+.k .hint{width:16px;height:16px;border-radius:50%;border:1px solid var(--line);display:inline-grid;place-items:center;font-size:10.5px;color:var(--muted);cursor:help}
+.big{font-size:40px;font-weight:600;letter-spacing:-.03em;margin-top:6px}
+.big small{font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0}
+.chg{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:13.5px;border-radius:8px;padding:2px 8px;margin-top:6px}
+.chg.u{color:var(--up);background:var(--up-soft)}.chg.d{color:var(--down);background:var(--down-soft)}
+.cmp{font-size:12.5px;color:var(--muted);margin-left:6px}
+.spark{width:100%;height:88px;margin-top:14px;display:block}
+.tabs{display:flex;gap:4px;margin-top:14px}
+.tabs span{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px;color:var(--muted);background:var(--soft)}
+.tabs .on{background:var(--teal);color:#fff}
+.mini{display:flex;flex-direction:column;gap:12px}
+.mini .card{flex:1}
+.sub{font-size:24px;font-weight:600;letter-spacing:-.02em;margin-top:4px}
+.split{display:flex;gap:8px;margin-top:12px}
+.split div{flex:1;background:var(--soft);border-radius:var(--r-sm);padding:8px 10px}
+.split .l{font-size:12px;color:var(--muted)}
+.split .v{font-weight:600;font-size:14px}
+.auction{background:var(--teal-deep);color:#fff;border:0}
+.auction .k{color:rgba(255,255,255,.7)}
+.auction .sub{color:#fff}
+.auction p{color:rgba(255,255,255,.8);font-size:14px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:11px 18px;font-weight:600;font-size:14.5px}
+.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn.p{background:var(--teal);color:#fff}
+.btn.w{background:#fff;color:var(--teal-deep)}
+.btn.g{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.auction .btn{margin-top:14px}
+
+/* лидеры */
+.sec{padding:28px 0 4px}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.sec-h h2{font-size:24px}
+.sec-h a{color:var(--teal);font-weight:600;font-size:14px}
+.leaders{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lt h3{font-size:15px;display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 90px 92px;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.tk{font-weight:600;font-size:14.5px}
+.co{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .pr{text-align:right;font-weight:600}
+.row .chg{margin:0;justify-self:end}
+
+/* путь инвестора */
+.path{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px;display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:start}
+.path h2{font-size:26px}
+.path .lead{color:var(--ink-2);margin-top:10px;font-size:15px}
+.path .btn{margin-top:18px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.step{background:var(--soft);border-radius:var(--r-md);padding:16px;position:relative}
+.step .n{width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.step h3{font-size:15.5px;margin-top:12px}
+.step p{font-size:13.5px;color:var(--ink-2);margin-top:4px}
+
+/* разделы по ролям */
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.role{display:flex;flex-direction:column;gap:6px}
+.role .rh{display:flex;align-items:center;gap:10px}.role .ic{color:var(--teal);display:inline-flex}
+.role .ic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.role h3{font-size:17px}
+.role ul{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--ink-2)}
+.role li::before{content:"→ ";color:var(--teal-2)}
+
+/* новости */
+.news{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ni{display:block;padding:14px 0;border-top:1px solid var(--line)}
+.ni:hover h3{color:var(--teal)}
+.news .card>h3{padding-bottom:6px}
+.ni:first-of-type{border-top:0}
+.ni .meta{font-size:12.5px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.ni h3{font-size:15px;font-weight:500;margin-top:4px;line-height:1.4}
+.chip{display:inline-flex;gap:4px;align-items:center;font-size:12px;font-weight:600;border-radius:6px;padding:2px 8px;background:var(--soft);color:var(--ink-2)}
+.chip .d{color:var(--down)}.chip .u{color:var(--up)}
+.tag{font-size:11.5px;font-weight:700;color:var(--down);background:var(--down-soft);border-radius:6px;padding:2px 8px}
+
+/* учебный центр */
+.edu{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.course .when{font-size:12.5px;color:var(--teal);font-weight:600}
+.course h3{font-size:16px;margin-top:6px}
+.course p{font-size:13.5px;color:var(--ink-2);margin-top:4px}
+.course .foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:13px;color:var(--muted)}
+.course .foot a{color:var(--teal);font-weight:600}
+
+footer{margin-top:36px;background:var(--teal-deep);color:rgba(255,255,255,.8);padding:28px 0;font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer b{color:#fff}
+.demo{font-size:12px;opacity:.9}
+
+
+/* первый экран v2: анонсы слева, рынок справа */
+.top2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.ann{display:flex;flex-direction:column;gap:12px}
+.feat{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.art{position:relative;background:linear-gradient(140deg,#2F7F8C 0%,#215F6A 50%,#174A54 100%);color:#fff;padding:24px;display:flex;flex-direction:column;justify-content:flex-start;min-height:260px;overflow:hidden}
+.art-k{font-size:13px}.art-v{font-size:64px;font-weight:600;letter-spacing:-.04em;line-height:1.05;margin-top:6px}.art-s{font-size:14px}
+.art-lines{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%}
+.feat-b{padding:24px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.feat-b h1{font-size:26px;line-height:1.2}
+.feat-b p{color:var(--ink-2);font-size:14.5px}
+.feat-b .btn{margin-top:auto}
+.badge{display:inline-block;font-size:12.5px;font-weight:600;color:#fff;background:var(--teal);border-radius:99px;padding:4px 12px}
+.badge.soft{background:var(--teal-soft);color:var(--teal-deep)}
+.ann2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card.sm{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:14px}
+.card.sm .ah{font-size:15.5px;margin-top:8px;line-height:1.3}
+.card.sm p{font-size:13.5px;color:var(--ink-2);margin-top:4px}
+.thumb{height:100%;min-height:110px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--teal-deep);font-size:11.5px;font-weight:600;text-align:center;padding:8px}
+.thumb svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.th-edu{background:linear-gradient(160deg,#E3F1F3,#C9E6EA)}.th-ev{background:linear-gradient(160deg,#EEF3F4,#DCE8EA)}
+.mkt{display:flex;flex-direction:column}
+.mkt-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mkt-h h2{font-size:20px}
+.mkt .date{font-size:13px;color:var(--muted);margin-top:4px}
+.mkt .status{padding:4px 10px;font-size:12px}
+.tabs{display:flex;gap:4px;margin:16px 0 14px;background:var(--soft);border-radius:99px;padding:4px}
+.tabs button{flex:1;border:0;background:transparent;font:inherit;font-size:13.5px;font-weight:600;color:var(--muted);padding:8px 10px;border-radius:99px;cursor:pointer}
+.tabs button.on{background:var(--surface);color:var(--teal-deep)}
+.pane{display:none}.pane.on{display:block}
+.per{display:flex;gap:4px;margin-top:10px}
+.per span{font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:99px;color:var(--muted);background:var(--soft)}
+.per .on{background:var(--teal);color:#fff}
+.mkt .more{margin-top:auto;padding-top:16px;color:var(--teal);font-weight:600;font-size:14px}
+@media (max-width:980px){.top2{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .leaders .card+.card,.roles .card+.card{border-left:0;border-top:1px solid var(--line)}
+  .step{border-left:0;border-top:1px solid var(--line);padding:12px 0}.feat{grid-template-columns:1fr}.art{min-height:170px}.art-v{font-size:52px}.ann2{grid-template-columns:1fr}.card.sm{grid-template-columns:96px minmax(0,1fr)}}
+
+
+/* v3: строже и плотнее — меньше скруглений, контейнеров и воздуха */
+:root{--r-lg:10px;--r-md:8px;--r-sm:6px}
+.card{padding:16px;border-radius:var(--r-lg)}
+.hero{padding:20px 0 4px}
+.sec{padding:22px 0 0}
+.sec-h{margin-bottom:10px}
+.sec-h h2{font-size:21px}
+.top2,.ann,.ann2{gap:10px}
+.feat{border-radius:var(--r-lg)}
+.art{padding:20px;min-height:220px}
+.art-v{font-size:56px}
+.feat-b{padding:20px;gap:8px}
+.feat-b h1{font-size:24px}
+.btn{border-radius:8px;padding:10px 16px}
+.badge,.badge.soft{background:none;color:var(--teal);padding:0;border-radius:0;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.card.sm{padding:12px;grid-template-columns:104px minmax(0,1fr);gap:12px}
+.card.sm .ah{margin-top:4px}
+.thumb{border-radius:6px;min-height:96px}
+.status{border:0;background:none;padding:0;font-size:12.5px}
+.tabs{background:none;padding:0;border-bottom:1px solid var(--line);border-radius:0;gap:18px;margin:14px 0 12px}
+.tabs button{flex:none;border-radius:0;padding:8px 0;margin-bottom:-1px;border-bottom:2px solid transparent}
+.tabs button.on{background:none;border-bottom-color:var(--teal);color:var(--ink)}
+.per{gap:14px}
+.per span,.per .on{background:none;padding:0;border-radius:0;color:var(--muted)}
+.per .on{color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+.big{font-size:36px}
+.spark{height:72px;margin-top:10px}
+.chg{border-radius:4px;padding:1px 6px}
+.split div{border-radius:6px}
+/* лидеры: одна таблица с разделителем вместо двух карточек */
+.leaders{gap:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg)}
+.leaders .card{border:0;border-radius:0;background:none}
+.leaders .card+.card{border-left:1px solid var(--line)}
+.row{padding:8px 0}
+/* путь инвестора и разделы */
+.path{border-radius:var(--r-lg);padding:20px;gap:20px}
+.step{border-radius:var(--r-md);padding:14px;background:none;border-left:1px solid var(--line)}
+.step .n{border-radius:4px;width:26px;height:26px}
+.roles{gap:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg)}
+.roles .card{border:0;border-radius:0;background:none}
+.roles .card+.card{border-left:1px solid var(--line)}
+.news .card,.edu .card{border-radius:var(--r-lg)}
+.chip,.tag{border-radius:4px}
+.lang span{border-radius:4px}
+.search{border-radius:8px;min-width:250px}
+.msearch{border-radius:8px}
+
+
+/* v4: баннер с иллюстрацией + стеклянная карточка рынка, логотипы, цифры */
+.banner{position:relative;background:#174A54;border-radius:var(--r-lg);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;padding:36px;min-height:440px;align-items:center;color:#fff;margin-bottom:10px}
+.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.banner::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,74,84,.88) 0%,rgba(23,74,84,.55) 45%,rgba(23,74,84,0) 75%)}
+.b-copy{position:relative;max-width:560px;align-self:start;padding-top:8px}
+.b-eye{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#BFE6EB}
+.banner h1{font-size:44px;line-height:1.08;margin-top:10px;letter-spacing:-.03em}
+.b-copy p{font-size:17px;color:#E4F3F5;margin-top:14px;max-width:46ch}
+.b-btns{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn.ghost{border:1px solid rgba(255,255,255,.6);color:#fff}
+.b-note{display:inline-block;margin-top:40px;font-size:12px;color:#E4F3F5;border:1px dashed rgba(255,255,255,.5);border-radius:6px;padding:4px 10px}
+.glass{position:relative;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.7);border-radius:var(--r-lg);padding:18px;color:var(--ink)}
+.ann{display:grid!important;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
+.ann2{grid-template-columns:1fr!important}
+.fh{font-size:24px;line-height:1.2}
+.logos{display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding:16px 4px;margin-top:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.lg-k{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.lg{font-weight:700;font-size:15px;color:#5B6A6E;letter-spacing:-.01em}
+.stats{background-blend-mode:screen,normal;background:linear-gradient(rgba(47,127,140,.28),rgba(47,127,140,.28)),url(img/stats.jpg) center 58%/140% auto var(--teal-deep);color:#fff;border-radius:var(--r-lg);padding:26px 28px;display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:20px;align-items:center}
+.st-h h2{font-size:24px;margin-top:6px}
+.st{border-left:1px solid rgba(255,255,255,.2);padding-left:18px}
+.st b{display:block;font-size:34px;font-weight:600;letter-spacing:-.03em}
+.st span{font-size:13.5px;color:#D3ECEF}
+@media (max-width:980px){.banner{grid-template-columns:1fr;padding:24px}.ann{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.st-h{grid-column:1/-1}}
+@media (max-width:640px){.banner{padding:20px}.banner h1{font-size:30px}.b-note{margin-top:16px}.stats{grid-template-columns:1fr 1fr;padding:20px}.st b{font-size:28px}.logos{gap:14px 20px}}
+
+
+/* фото вместо заглушек */
+.art{background:linear-gradient(180deg,rgba(23,74,84,.72) 0%,rgba(23,74,84,.35) 55%,rgba(23,74,84,.6) 100%),url(img/auction.jpg) center/cover #174A54!important}
+.thumb{padding:0;overflow:hidden;background:#DCE8EA}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+
+
+/* бегущая строка на всю ширину */
+.strip .marquee{overflow:hidden;height:40px;display:flex;align-items:center;font-size:13.5px;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.strip .track{display:inline-flex;width:max-content;animation:ticker 45s linear infinite}
+.strip .track>span,.strip .dup>span{margin-right:32px}
+.strip .dup{display:inline-flex}
+.strip:hover .track{animation-play-state:paused}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.strip .track{animation:none}}
+
+
+/* футер в духе Robinhood: тёмный, колонки ссылок, дисклеймер, крупный знак внизу */
+.ft .wrap{display:block}
+.ft{margin-top:56px;background:#0E2A30;color:#C9DDE0;padding:80px 0 0;font-size:14px;overflow:hidden}
+.ft a{color:#C9DDE0}.ft a:hover{color:#fff}
+.ft-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:40px}
+.ft-logo{height:48px;width:auto;filter:brightness(0) invert(1)}
+.ft-brand p{margin-top:20px;max-width:30ch;color:#A9C4C8}
+.ft-soc{display:flex;gap:10px;margin-top:24px}
+.ft-soc a{width:38px;height:38px;border:1px solid rgba(255,255,255,.2);border-radius:50%;display:grid;place-items:center}
+.ft-soc a:hover{border-color:#8FD3DC}
+.ft-soc svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ft-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.ft-cols div{display:flex;flex-direction:column;gap:14px}
+.ft-cols b{color:#fff;font-weight:600;margin-bottom:4px}
+.ft-contact{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:64px;padding:32px 0;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
+.ft-contact span{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#8FB3B8;margin-bottom:4px}
+.ft-contact div{color:#fff;font-weight:500}
+.ft-legal{display:flex;flex-direction:column;gap:12px;font-size:12.5px;line-height:1.65;color:#9FBCC0;max-width:70ch;padding-bottom:40px}
+.ft-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:32px;font-size:13px;color:#A9C4C8}
+.ft-links{display:flex;gap:18px;flex-wrap:wrap}
+.ft-lang b{color:#fff}
+.ft-word{font-size:clamp(120px,22vw,320px);font-weight:700;letter-spacing:-.06em;line-height:.78;color:#1A4048;user-select:none;margin-left:-.055em}
+.ft-word::before{content:"KSE"}
+.ft-end{display:grid;grid-template-columns:auto minmax(0,1fr);gap:56px;align-items:end;margin-top:64px}
+@media (max-width:980px){.ft-end{grid-template-columns:1fr;gap:28px}.ft-end .ft-legal{order:-1;padding-bottom:0}.ft-top{grid-template-columns:1fr}.ft-cols,.ft-contact{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.ft{padding-top:56px}.ft-end{grid-template-columns:1fr;gap:28px;margin-top:40px}.ft-end .ft-legal{order:-1;padding-bottom:0}.ft-bottom{flex-direction:column}}
+
+
+/* широкие мониторы: контент 1400 px */
+@media (min-width:1480px){.wrap{max-width:1400px}}
+
+
+/* шапка v5: мега-меню со всеми страницами, ESG, Финансовый рынок KG */
+nav.main{gap:0;margin-left:4px}
+.mi{position:static}
+.mt{display:flex;align-items:center;gap:3px;padding:8px 9px;border-radius:6px;font-weight:500;font-size:14px;color:var(--ink-2);white-space:nowrap}
+.mt svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;opacity:.6}
+.mi:hover .mt,.mi:focus-within .mt{background:var(--soft);color:var(--ink)}
+.mega{position:absolute;left:0;right:0;top:100%;background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 0 28px;display:none;z-index:20}
+.mi:hover .mega,.mi:focus-within .mega{display:block}
+.mega-in{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;height:auto!important;align-items:start!important}
+.mega-in div{display:flex;flex-direction:column;gap:9px}
+.mega-in b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin-bottom:2px}
+.mega-in a{font-size:14.5px;color:var(--ink)}
+.mega-in a:hover{color:var(--teal)}
+.fin{white-space:nowrap;font-size:13.5px;font-weight:600;color:var(--teal);border:1.5px solid var(--teal-2);border-radius:99px;padding:6px 14px;margin-left:auto}
+.fin:hover{background:var(--teal-soft)}
+.sico{display:none;width:38px;height:38px;border:0;border-radius:8px;background:var(--soft);color:var(--ink-2);place-items:center;cursor:pointer}
+.sico svg{width:18px;height:18px}
+.search{margin-left:0}
+@media (max-width:1479px){.search{display:none}.sico{display:grid}}
+@media (max-width:980px){.fin,.sico{display:none}}
+
+
+/* служебная строка над шапкой */
+.util{background:var(--soft);border-bottom:1px solid var(--line);font-size:13px}
+.util .wrap{display:flex;align-items:center;justify-content:space-between;height:42px;gap:16px}
+.util .fin{margin:0;padding:5px 14px;font-size:12.5px;color:var(--teal-deep)}
+.u-r{display:flex;align-items:center;gap:18px;color:var(--ink-2)}
+.u-r a:hover{color:var(--teal)}
+.util .lang{display:flex}
+.mega-in a{padding:0!important;white-space:normal!important;border-radius:0!important;background:none!important;font-weight:400}
+.mt{padding:8px 10px;font-size:14.5px}
+@media (max-width:980px){.u-r a{display:none}.util .fin{display:inline-flex}}
+
+/* телефон */
+.tabbar{display:none}
+@media (max-width:1180px){
+  .search{display:none}
+}
+@media (max-width:980px){
+  .roles .card:nth-child(3){border-left:0}
+  .roles .card:nth-child(n+3){border-top:1px solid var(--line)}
+  nav.main,.search,.lang{display:none}
+  .burger{display:grid;margin-left:auto;width:40px;height:40px;place-items:center;border-radius:12px;background:var(--soft)}
+  .burger svg{width:20px;height:20px;stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round}
+  .grid-hero{grid-template-columns:1fr}
+  .mini{flex-direction:row}
+  .path{grid-template-columns:1fr}
+  .steps,.roles{grid-template-columns:1fr 1fr}
+  .edu{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .top .wrap{height:60px}
+  .logo{height:32px}
+  .hero-h h1{font-size:26px}
+  .big{font-size:34px}
+  .mini{flex-direction:column}
+  .leaders,.news,.edu,.steps,.roles{grid-template-columns:1fr}
+  .row{grid-template-columns:minmax(0,1fr) auto auto}
+  .card{padding:16px}
+  .path{padding:18px}
+  .msearch{display:flex!important}
+  body{padding-bottom:76px}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));z-index:6}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:500;color:var(--muted)}
+  .tabbar a.on{color:var(--teal)}
+  .tabbar svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+}
+.msearch{display:none;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:11px 14px;color:var(--muted);font-size:14px;margin-bottom:14px}
+.msearch svg{width:16px;height:16px}
+.cbar{background:#F5C451;color:#2B2100;font-size:13px;font-weight:600;text-align:center;padding:8px 16px}
+</style>
+</head>
+<body>
+<div class="cbar">Концепт редизайна главной страницы kse.kg · не официальный сайт Биржи · цифры, даты и фото условные</div>
+
+<div class="util"><div class="wrap">
+  <a class="fin" href="#">Финансовый рынок KG</a>
+  <span class="u-r"><a href="#">Центр раскрытия информации</a><a href="#">Торговая система</a><span class="lang"><span>КЫР</span><span class="on">РУС</span><span>ENG</span></span></span>
+</div></div>
+<header class="top">
+  <div class="wrap">
+    <img class="logo" src="logo.png" alt="Кыргызская фондовая биржа">
+    <nav class="main"><div class="mi"><a class="mt" href="#">Инвестору<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></a><div class="mega"><div class="wrap mega-in"><div><b>Начать</b><a href="#">Как начать инвестировать</a><a href="#">Члены Биржи — брокеры</a><a href="#">Рейтинг участников</a></div><div><b>ГЦБ</b><a href="#">Расписание аукционов по ГЦБ</a><a href="#">Результаты аукционов ГЦБ</a><a href="#">Объём ГЦБ в обращении</a><a href="#">Результаты аукционов по депозитам</a></div><div><b>Рынок</b><a href="#">Котировки по ЦБ</a><a href="#">Индекс и капитализация</a><a href="#">Аналитика</a></div></div></div></div><div class="mi"><a class="mt" href="#">Эмитенту<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></a><div class="mega"><div class="wrap mega-in"><div><b>Листинг</b><a href="#">Листинг</a><a href="#">Листинговый комитет</a><a href="#">Тарифы</a></div><div><b>Отчётность</b><a href="#">Центр раскрытия информации</a><a href="#">Депозитарная деятельность</a></div></div></div></div><div class="mi"><a class="mt" href="#">Участникам рынка<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></a><div class="mega"><div class="wrap mega-in"><div><b>Участники торгов</b><a href="#">Участники торгов</a><a href="#">Участники торгов СТДМ</a><a href="#">Участники товарно-сырьевого сектора</a><a href="#">Участники торгов ГЦБ</a></div><div><b>Правила</b><a href="#">Биржевая деятельность</a><a href="#">Товарно-сырьевой сектор</a><a href="#">Торговая система</a></div></div></div></div><div class="mi"><a class="mt" href="#">Торги и данные<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></a><div class="mega"><div class="wrap mega-in"><div><b>Итоги</b><a href="#">Итоги последних торгов</a><a href="#">Архив торгов</a><a href="#">Индекс и капитализация</a></div><div><b>Котировки</b><a href="#">Котировки по ЦБ</a><a href="#">Котировки по драг. металлам</a></div><div><b>ГЦБ и депозиты</b><a href="#">Расписание аукционов по ГЦБ</a><a href="#">Результаты аукционов ГЦБ</a><a href="#">Объём ГЦБ в обращении</a><a href="#">Результаты аукционов по депозитам</a></div></div></div></div><div class="mi"><a class="mt" href="#">Устойчивое развитие</a></div><div class="mi"><a class="mt" href="#">О Бирже<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></a><div class="mega"><div class="wrap mega-in"><div><b>Компания</b><a href="#">Общая информация</a><a href="#">Акционеры</a><a href="#">Руководство</a><a href="#">Внутренний аудитор</a><a href="#">Стратегия развития</a><a href="#">Корпоративные документы</a><a href="#">25 лет ЗАО КФБ</a></div><div><b>Комитеты</b><a href="#">Листинговый комитет</a><a href="#">Комитет по стратегическому планированию и корпоративному развитию</a><a href="#">Комитет по аудиту и вознаграждениям</a></div><div><b>Ещё</b><a href="#">Учебный центр</a><a href="#">План работы Учебного центра</a><a href="#">Пресс-клуб</a><a href="#">Наши партнёры</a><a href="#">Контакты</a></div></div></div></div></nav>
+    <button class="sico" aria-label="Поиск"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Поиск по тикеру и компании</div>
+    <span class="burger"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+  </div>
+</header>
+
+<div class="strip" aria-label="Котировки"><div class="marquee num"><div class="track">
+  <span><span class="lbl">KSE</span> <b>8 403,0</b><span class="u">▲ 0,4%</span></span>
+  <span><b>MAIR6</b><span class="p">419,00</span><span class="u">▲ 1,2%</span></span>
+  <span><b>KNEF4</b><span class="p">259,00</span><span class="d">▼ 0,8%</span></span>
+  <span><b>KAKB26</b><span class="p">19,00</span><span class="u">▲ 2,1%</span></span>
+  <span><b>KTEL</b><span class="p">4,00</span><span class="d">▼ 0,5%</span></span>
+  <span><b>BBTM7</b><span class="p">100,00</span><span class="u">▲ 0,3%</span></span>
+  <span><b>ELST7</b><span class="p">48,50</span><span class="d">▼ 1,1%</span></span>
+  <span><b>KNEF3</b><span class="p">259,00</span><span class="u">▲ 0,6%</span></span>
+  <span aria-hidden="true" class="dup"><span><span class="lbl">KSE</span> <b>8 403,0</b><span class="u">▲ 0,4%</span></span>
+  <span><b>MAIR6</b><span class="p">419,00</span><span class="u">▲ 1,2%</span></span>
+  <span><b>KNEF4</b><span class="p">259,00</span><span class="d">▼ 0,8%</span></span>
+  <span><b>KAKB26</b><span class="p">19,00</span><span class="u">▲ 2,1%</span></span>
+  <span><b>KTEL</b><span class="p">4,00</span><span class="d">▼ 0,5%</span></span>
+  <span><b>BBTM7</b><span class="p">100,00</span><span class="u">▲ 0,3%</span></span>
+  <span><b>ELST7</b><span class="p">48,50</span><span class="d">▼ 1,1%</span></span>
+  <span><b>KNEF3</b><span class="p">259,00</span><span class="u">▲ 0,6%</span></span></span>
+</div></div></div>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="msearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Тикер, компания или документ</div>
+    <div class="banner">
+      <img class="scene" src="img/banner.jpg" alt="">
+      <div class="b-copy">
+        <span class="b-eye">Кыргызская фондовая биржа</span>
+        <h1>Инвестируйте в экономику Кыргызстана</h1>
+        <p>Акции кыргызских компаний и государственные облигации — прозрачно, через лицензированных брокеров.</p>
+        <div class="b-btns"><a class="btn w" href="#">Как начать инвестировать <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="#">Котировки</a></div>
+      </div>
+      <aside class="mkt glass">
+        <div class="mkt-h"><h2>Рынок сегодня</h2><span class="status"><i></i>Торги закрыты</span></div>
+        <div class="date">Итоги сессии 20 ноября · откроются 24 ноября в 10:00</div>
+        <div class="tabs" role="tablist"><button class="on" data-t="idx">Индекс</button><button data-t="vol">Объём</button><button data-t="deal">Сделки</button></div>
+        <div class="pane on" data-p="idx">
+          <div class="k">Индекс KSE <span class="hint" title="Показывает, как в среднем изменились цены крупнейших акций на бирже">?</span></div>
+          <div class="big num">8 403,0 <small>пунктов</small></div>
+          <span class="chg u num">▲ 34,2 · 0,4%</span><span class="cmp">к прошлой сессии</span>
+          <svg class="spark" viewBox="0 0 400 88" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5099A3" stop-opacity=".25"/><stop offset="1" stop-color="#5099A3" stop-opacity="0"/></linearGradient></defs><path d="M0 64 L40 62 L80 66 L120 60 L160 58 L200 44 L240 40 L280 42 L320 34 L360 30 L400 26 L400 88 L0 88Z" fill="url(#g)"/><path d="M0 64 L40 62 L80 66 L120 60 L160 58 L200 44 L240 40 L280 42 L320 34 L360 30 L400 26" fill="none" stroke="#2F7F8C" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          <div class="per"><span>Неделя</span><span class="on">Месяц</span><span>Год</span></div>
+        </div>
+        <div class="pane" data-p="vol">
+          <div class="k">Объём торгов за день</div>
+          <div class="big num">35 500 <small>сом</small></div>
+          <span class="chg d num">▼ 75,7%</span><span class="cmp">к прошлой сессии</span>
+          <div class="split num"><div><div class="l">Первичный</div><div class="v">500 сом</div></div><div><div class="l">Вторичный</div><div class="v">35 000 сом</div></div></div>
+        </div>
+        <div class="pane" data-p="deal">
+          <div class="k">Сделок за день</div>
+          <div class="big num">12</div>
+          <div class="split num"><div><div class="l">Листинг</div><div class="v">35 500 сом</div></div><div><div class="l">Нелистинг</div><div class="v">0 сом</div></div></div>
+        </div>
+        <a class="more" href="#">Все котировки и статистика →</a>
+      </aside>
+    </div>
+    <div class="ann">
+        <a class="feat" href="#">
+          <div class="art art-gsb" aria-hidden="true">
+            <span class="art-k">Доходность прошлого выпуска</span>
+            <span class="art-v num">13,5%</span>
+            <span class="art-s">годовых · ГКО 2 года</span>
+            
+          </div>
+          <div class="feat-b">
+            <span class="badge">Аукцион ГЦБ · 24 ноября</span>
+            <h2 class="fh">Государственные облигации на 2 года — 800 млн сом</h2>
+            <p>Надёжный инструмент для частных и институциональных инвесторов. Участвовать можно через любого брокера — члена Биржи.</p>
+            <span class="btn p">Как участвовать <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+        <div class="ann2">
+          <a class="card sm" href="#">
+            <div class="thumb"><img src="img/edu.jpg" alt="Занятие в Учебном центре"></div>
+            <div><span class="badge soft">Учебный центр · 1 декабря</span><h2 class="ah">Основы инвестирования для начинающих</h2><p>3 занятия, очно. Акции, облигации, как читать котировки.</p></div>
+          </a>
+          <a class="card sm" href="#">
+            <div class="thumb"><img src="img/event.jpg" alt="Пресс-брифинг по итогам аукциона"></div>
+            <div><span class="badge soft">Событие · 21 ноября</span><h2 class="ah">Итоги аукциона: доходность 2-летних ГКО составила 13,5%</h2><p>Результаты размещения и спрос участников.</p></div>
+          </a>
+        </div>
+      </div>
+      
+    <div class="logos">
+      <span class="lg-k">Эмитенты и партнёры</span>
+      <span class="lg">Министерство финансов КР</span><span class="lg">Мбанк</span><span class="lg">Банк Бай-Тушум</span><span class="lg">Кыргызтелеком</span><span class="lg">Аэропорты Кыргызстана</span><span class="lg">Кыргызнефтегаз</span>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>Лидеры дня</h2><a href="#">Все котировки →</a></div>
+    <div class="leaders">
+      <div class="card lt">
+        <h3>Рост</h3>
+        <div class="row"><div><div class="tk">KAKB26</div><div class="co">Мбанк, акция простая</div></div><div class="pr num">19,00</div><span class="chg u num">▲ 2,1%</span></div>
+        <div class="row"><div><div class="tk">MAIR6</div><div class="co">Аэропорты Кыргызстана</div></div><div class="pr num">419,00</div><span class="chg u num">▲ 1,2%</span></div>
+        <div class="row"><div><div class="tk">KNEF3</div><div class="co">Кыргызнефтегаз</div></div><div class="pr num">259,00</div><span class="chg u num">▲ 0,6%</span></div>
+      </div>
+      <div class="card lt">
+        <h3>Падение</h3>
+        <div class="row"><div><div class="tk">ELST7</div><div class="co">Электрические станции</div></div><div class="pr num">48,50</div><span class="chg d num">▼ 1,1%</span></div>
+        <div class="row"><div><div class="tk">KNEF4</div><div class="co">Кыргызнефтегаз</div></div><div class="pr num">259,00</div><span class="chg d num">▼ 0,8%</span></div>
+        <div class="row"><div><div class="tk">KTEL</div><div class="co">Кыргызтелеком</div></div><div class="pr num">4,00</div><span class="chg d num">▼ 0,5%</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="stats">
+      <div class="st-h"><span class="b-eye">Биржа в цифрах</span><h2>Рынок, которому доверяют</h2></div>
+      <div class="st"><b class="num">32</b><span>года работы на рынке</span></div>
+      <div class="st"><b class="num">40+</b><span>эмитентов в листинге</span></div>
+      <div class="st"><b class="num">20+</b><span>членов Биржи — брокеров и банков</span></div>
+      <div class="st"><b class="num">12 млрд</b><span>сом ГЦБ размещено в 2026 году</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="path">
+      <div>
+        <h2>Как начать инвестировать</h2>
+        <p class="lead">Купить акции кыргызских компаний или государственные облигации может любой гражданин. Объясняем, с чего начать.</p>
+        <a class="btn p" href="#">Пошаговая инструкция <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><h3>Разберитесь в основах</h3><p>Что такое акции и облигации, как работает биржа и риски.</p></div>
+        <div class="step"><span class="n">2</span><h3>Выберите бумаги</h3><p>Котировки, доходность ГЦБ и отчёты компаний в одном месте.</p></div>
+        <div class="step"><span class="n">3</span><h3>Откройте счёт у брокера</h3><p>Список лицензированных членов Биржи с контактами.</p></div>
+        <div class="step"><span class="n">4</span><h3>Купите и следите</h3><p>Подайте заявку через брокера и смотрите результат на сайте.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>Разделы</h2></div>
+    <div class="roles">
+      <a class="card role" href="#"><div class="rh"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><h3>Инвестору</h3></div><ul><li>Котировки и индексы</li><li>Аукционы ГЦБ</li><li>Члены Биржи (брокеры)</li></ul></a>
+      <a class="card role" href="#"><div class="rh"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></span><h3>Эмитенту</h3></div><ul><li>Листинг и требования</li><li>Раскрытие информации</li><li>Тарифы</li></ul></a>
+      <a class="card role" href="#"><div class="rh"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2.2 1.3-4 3-4.5"/></svg></span><h3>Участникам рынка</h3></div><ul><li>Правила торгов</li><li>Торговая система</li><li>Нормативные документы</li></ul></a>
+      <a class="card role" href="#"><div class="rh"><span class="ic"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span><h3>Учебный центр</h3></div><ul><li>Курсы и семинары</li><li>Расписание</li><li>Запись онлайн</li></ul></a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>Новости</h2><a href="#">Все новости →</a></div>
+    <div class="news">
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:4px">Биржа</h3>
+        <a class="ni" href="#"><div class="meta">21.11.2026 <span class="chip">ГКО</span></div><h3>По итогам аукциона 20 ноября средневзвешенная доходность выпуска 2-летних ГКО составила 13,5%</h3></a>
+        <a class="ni" href="#"><div class="meta">20.11.2026 <span class="tag">Аукцион</span></div><h3>20 ноября состоится аукцион по размещению ГКО сроком 2 года на 800 млн сом</h3></a>
+        <a class="ni" href="#"><div class="meta">19.11.2026</div><h3>ОАО «Государственный финансовый холдинг» объявило аукцион по размещению депозитов</h3></a>
+      </div>
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:4px">Компании</h3>
+        <a class="ni" href="#"><div class="meta">20.11.2026 <span class="chip">NESK <span class="d">▼ 0,2%</span></span></div><h3>ОАО «Национальная электрическая сеть Кыргызстана»: изменение в составе исполнительного органа</h3></a>
+        <a class="ni" href="#"><div class="meta">20.11.2026 <span class="chip">Существенный факт</span></div><h3>ОАО «Государственный банк развития КР»: решения общего собрания акционеров</h3></a>
+        <a class="ni" href="#"><div class="meta">20.11.2026 <span class="chip">Существенный факт</span></div><h3>ОАО «Кыргызский энергетический расчётный центр»: решения общего собрания акционеров</h3></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>Учебный центр</h2><a href="#">Все курсы →</a></div>
+    <div class="edu">
+      <div class="card course"><div class="when">1 декабря · очно</div><h3>Основы инвестирования</h3><p>Для начинающих: акции, облигации, как читать котировки.</p><div class="foot"><span>3 занятия</span><a href="#">Записаться</a></div></div>
+      <div class="card course"><div class="when">8 декабря · онлайн</div><h3>Государственные ценные бумаги</h3><p>Как устроены ГКО и ГКВ, как участвовать в аукционах.</p><div class="foot"><span>2 занятия</span><a href="#">Записаться</a></div></div>
+      <div class="card course"><div class="when">15 декабря · очно</div><h3>Квалификация специалистов рынка</h3><p>Подготовка к аттестации профессиональных участников.</p><div class="foot"><span>10 занятий</span><a href="#">Записаться</a></div></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <img class="ft-logo" src="logo.png" alt="Кыргызская фондовая биржа">
+        <p>Организованный рынок ценных бумаг Кыргызстана с 1994 года.</p>
+        <div class="ft-soc">
+          <a href="#" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 9-6"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.5 2 2.5 4 4.5 4.5l1-1.2 2 .8-.5 1.6c-3.5.3-7.5-3.7-7.2-7.2l1.6-.5.8 2z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".6"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
+        </div>
+      </div>
+      <nav class="ft-cols">
+        <div><b>Инвестору</b><a href="#">Как начать инвестировать</a><a href="#">Котировки и индексы</a><a href="#">Аукционы ГЦБ</a><a href="#">Члены Биржи</a><a href="#">Аналитика</a></div>
+        <div><b>Эмитенту</b><a href="#">Листинг</a><a href="#">Требования и тарифы</a><a href="#">Раскрытие информации</a><a href="#">Существенные факты</a></div>
+        <div><b>Участникам рынка</b><a href="#">Правила торгов</a><a href="#">Торговая система</a><a href="#">Нормативные документы</a><a href="#">Рейтинг членов</a></div>
+        <div><b>О Бирже</b><a href="#">История и стратегия</a><a href="#">Руководство и комитеты</a><a href="#">Учебный центр</a><a href="#">Пресс-центр</a><a href="#">Контакты</a></div>
+      </nav>
+    </div>
+    <div class="ft-contact">
+      <div><span>Адрес</span>Бишкек, ул. Московская, 172</div>
+      <div><span>Телефон</span>+996 312 35-30-22</div>
+      <div><span>WhatsApp</span>+996 551 311 484</div>
+      <div><span>Время работы</span>Пн–Пт, 9:00–18:00</div>
+    </div>
+    <div class="ft-bottom">
+      <span>© 2026 ЗАО «Кыргызская фондовая биржа»</span>
+      <span class="ft-links"><a href="#">Политика конфиденциальности</a><a href="#">Условия использования</a><a href="#">Карта сайта</a></span>
+      <span class="ft-lang">КЫР · <b>РУС</b> · ENG</span>
+    </div>
+    <div class="ft-end">
+      <div class="ft-word" aria-hidden="true"></div><div class="ft-legal">
+      <p>ЗАО «Кыргызская фондовая биржа» — лицензированный организатор торгов на рынке ценных бумаг Кыргызской Республики. Информация на сайте носит справочный характер и не является рекомендацией к покупке или продаже ценных бумаг. Инвестиции связаны с риском: стоимость ценных бумаг может как расти, так и снижаться, а доходность в прошлом не гарантирует доходность в будущем. Сделки с ценными бумагами совершаются через лицензированных членов Биржи.</p>
+      <p>Котировки и итоги торгов публикуются с задержкой и по состоянию на указанную дату. Концепт главной страницы: цифры, курсы и даты условные, для демонстрации дизайна.</p>
+    </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="tabbar">
+  <a class="on" href="#"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Главная</a>
+  <a href="#"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/></svg>Котировки</a>
+  <a href="#"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>ГЦБ</a>
+  <a href="#"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Поиск</a>
+  <a href="#"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Ещё</a>
+</nav>
+
+<script>
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.dataset.p===b.dataset.t));
+}));
+</script>
+</body>
+</html>
