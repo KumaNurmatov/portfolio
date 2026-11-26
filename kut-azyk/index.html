@@ -1,0 +1,758 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"></head><body>
+<title>Карта запуска КУТ АЗЫК</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: шапка с лентой этапов → холст майнд-карты (двигается и масштабируется) → панель деталей справа (на телефоне — снизу) */
+:root{
+  --bg:#EDF1E8; --surface:#FFFFFF; --surface-2:#E2E9DD; --fg:#13231A; --muted:#4A5B4F;
+  --line:#BBC8B7; --grid:#D3DCCE;
+  --green:#1F4D33; --green-ink:#F3E4BA; --gold:#9E7019; --gold-soft:#F2E5C2;
+  --ph1:#2E6B44; --ph2:#5D782A; --ph3:#8A6E1F; --ph4:#A3601A;
+  --good:#2E7A45; --risk:#A3451A;
+  /* SF Pro: системный шрифт Apple, на Windows и Android — ближайшая системная замена */
+  --font-display:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-body:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+  --panel-w:360px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0D1510; --surface:#15201A; --surface-2:#1C2A21; --fg:#E5ECE2; --muted:#9BAD9E;
+  --line:#33463A; --grid:#1D2A22;
+  --green:#245A3B; --green-ink:#F3E0AC; --gold:#D8AC50; --gold-soft:#352D1C;
+  --ph1:#62B07C; --ph2:#A0B957; --ph3:#D0B04C; --ph4:#E39B4B;
+  --good:#62B07C; --risk:#E0835A; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0D1510; --surface:#15201A; --surface-2:#1C2A21; --fg:#E5ECE2; --muted:#9BAD9E;
+  --line:#33463A; --grid:#1D2A22;
+  --green:#245A3B; --green-ink:#F3E0AC; --gold:#D8AC50; --gold-soft:#352D1C;
+  --ph1:#62B07C; --ph2:#A0B957; --ph3:#D0B04C; --ph4:#E39B4B;
+  --good:#62B07C; --risk:#E0835A; color-scheme:dark;
+}
+html,body{height:100%}
+body{margin:0}
+h1,h2,.n-root .t,.n-phase .t,.lh b,.mt b,.lsec{letter-spacing:-0.012em}
+body{background:var(--bg); color:var(--fg); font-family:var(--font-body); font-size:14px; line-height:1.45; overflow:hidden}
+*{box-sizing:border-box}
+button{font:inherit; color:var(--fg)}
+button:disabled{opacity:.45; cursor:default}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+
+.app{height:100%; display:flex; flex-direction:column}
+
+/* ── Шапка ── */
+.top{display:flex; flex-direction:column; gap:12px; padding-block:14px 12px;
+  padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px));
+  border-bottom:3px solid var(--gold); background:var(--bg); color:var(--fg); position:relative; z-index:5;
+  /* шапка всегда в обратной палитре, чтобы сразу отделялась от карты */
+  --bg:#0F2A1C; --surface:#173A27; --surface-2:#1E4630; --fg:#FFFFFF; --muted:#B7CABC; --line:#3D6450;
+  --green:#E3B95B; --green-ink:#0F2A1C; --gold:#E3B95B;
+  --ph1:#7FD69E; --ph2:#BFD86E; --ph3:#EAC85C; --ph4:#F4A85C}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .top{
+  --bg:#F3EEDF; --surface:#FFFFFF; --surface-2:#E8E1CB; --fg:#0F2A1C; --muted:#4B5C50; --line:#C8BFA4;
+  --green:#1F4D33; --green-ink:#F3E4BA; --gold:#8A6114;
+  --ph1:#2E6B44; --ph2:#5D782A; --ph3:#8A6E1F; --ph4:#A3601A; color-scheme:light}}
+:root[data-theme="dark"] .top{
+  --bg:#F3EEDF; --surface:#FFFFFF; --surface-2:#E8E1CB; --fg:#0F2A1C; --muted:#4B5C50; --line:#C8BFA4;
+  --green:#1F4D33; --green-ink:#F3E4BA; --gold:#8A6114;
+  --ph1:#2E6B44; --ph2:#5D782A; --ph3:#8A6E1F; --ph4:#A3601A; color-scheme:light}
+.top-row{display:flex; align-items:center; gap:16px; flex-wrap:wrap}
+.brand{display:flex; align-items:center; gap:12px; min-width:0; flex:1 1 320px}
+.mark{width:40px; height:40px; flex:none}
+.brand-text{min-width:0}
+.eyebrow{font-family:var(--font-mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold)}
+h1{font-family:var(--font-display); font-weight:700; font-size:22px; line-height:1.15; margin:2px 0 0; text-wrap:balance}
+.sub{color:var(--muted); font-size:13px; margin-top:2px}
+.tools{display:flex; gap:6px; flex-wrap:wrap}
+.btn{border:1px solid var(--line); background:var(--surface); border-radius:8px; padding:7px 11px; cursor:pointer; font-size:13px; white-space:nowrap}
+.btn:hover{border-color:var(--gold)}
+.btn.primary{background:var(--green); color:var(--green-ink); border-color:var(--green)}
+.btn.icon{width:34px; padding:7px 0; text-align:center; font-family:var(--font-mono)}
+
+/* ── Лента этапов ── */
+.timeline-wrap{overflow-x:auto; margin-inline:-4px; padding:0 4px 2px}
+.timeline{display:flex; gap:14px; min-width:max-content}
+.round{display:flex; flex-direction:column; gap:6px}
+.round-label{font-family:var(--font-mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); display:flex; gap:6px; align-items:baseline}
+.round-label b{color:var(--fg); font-weight:500}
+.round-chips{display:flex; gap:6px; padding-top:6px; border-top:2px solid var(--line)}
+.chip{border:1px solid color-mix(in srgb, var(--ph) 40%, var(--line)); background:var(--surface); border-radius:999px;
+  padding:6px 12px 6px 9px; cursor:pointer; display:flex; align-items:center; gap:7px; font-size:13px; white-space:nowrap}
+.chip i{width:8px; height:8px; border-radius:50%; background:var(--ph); flex:none}
+.chip small{color:var(--muted); font-family:var(--font-mono); font-size:11px}
+.chip:hover,.chip.on{border-color:var(--ph); background:color-mix(in srgb, var(--ph) 12%, var(--surface))}
+
+/* ── Холст ── */
+.body{flex:1; min-height:0; display:flex; position:relative}
+.stage{flex:1; min-width:0; position:relative; overflow:hidden; cursor:grab; touch-action:none;
+  background-color:var(--bg); background-image:radial-gradient(var(--grid) 1.2px, transparent 1.3px); background-size:24px 24px}
+.stage.dragging{cursor:grabbing}
+.world{position:absolute; left:0; top:0; transform-origin:0 0}
+.links{position:absolute; left:0; top:0; overflow:visible; pointer-events:none}
+.links path{fill:none; stroke-width:1.6}
+.node{position:absolute; left:0; top:0; text-align:left; cursor:pointer; user-select:none; -webkit-user-select:none; transition:opacity .25s ease}
+.node.enter{opacity:0}
+.world.glide{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.node.sel{outline:2px solid var(--gold); outline-offset:3px}
+
+.n-root{width:210px; background:var(--green); color:var(--green-ink); border:0; border-radius:14px; padding:16px 18px}
+.n-root .t{font-family:var(--font-display); font-weight:700; font-size:18px; line-height:1.15}
+.n-root .s{font-size:12.5px; margin-top:6px; color:var(--green-ink)}
+
+.n-phase{width:250px; background:var(--surface); border:1.5px solid color-mix(in srgb, var(--ph) 45%, var(--line)); border-radius:12px; padding:11px 13px}
+.n-phase.open{border-color:var(--ph)}
+.n-phase .k{display:flex; justify-content:space-between; gap:8px; font-family:var(--font-mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase}
+.n-phase .k span:first-child{color:var(--ph); font-weight:500}
+.n-phase .k span:last-child{color:var(--muted)}
+.n-phase .t{font-family:var(--font-display); font-weight:500; font-size:14.5px; line-height:1.25; margin-top:5px; text-wrap:balance}
+.n-phase .f{display:flex; justify-content:space-between; margin-top:8px; font-size:12px; color:var(--muted)}
+.tog{font-family:var(--font-mono); font-size:11px; color:var(--ph)}
+
+.n-dir{width:240px; background:var(--surface-2); border:1px solid transparent; border-radius:10px; padding:8px 11px; display:flex; gap:9px; align-items:flex-start}
+.n-dir:hover{border-color:color-mix(in srgb, var(--ph) 50%, var(--line))}
+.n-dir.open{border-color:color-mix(in srgb, var(--ph) 60%, var(--line))}
+.n-dir .dot{width:9px; height:9px; border-radius:3px; background:var(--ph); margin-top:5px; flex:none}
+.n-dir .t{font-weight:600; font-size:13.5px; line-height:1.3}
+.n-dir .c{font-family:var(--font-mono); font-size:11px; color:var(--muted); margin-left:auto; padding-left:6px; white-space:nowrap; margin-top:2px}
+
+.n-task{width:300px; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:7px 11px 7px 26px; font-size:13px; line-height:1.4; color:var(--fg)}
+.n-task::before{content:""; position:absolute; left:10px; top:12px; width:7px; height:7px; border:1.5px solid var(--ph); border-radius:2px}
+.n-task:hover{border-color:var(--ph)}
+
+.zoom{position:absolute; right:12px; bottom:calc(12px + env(safe-area-inset-bottom,0px)); display:flex; flex-direction:column; gap:6px; z-index:3}
+.hint{position:absolute; left:max(16px, env(safe-area-inset-left,0px)); bottom:calc(12px + env(safe-area-inset-bottom,0px)); font-size:12px; color:var(--muted);
+  background:color-mix(in srgb, var(--bg) 85%, transparent); padding:4px 8px; border-radius:6px; pointer-events:none; z-index:3}
+
+/* ── Панель ── */
+.panel{width:var(--panel-w); flex:none; border-left:1px solid var(--line); background:var(--surface); overflow-y:auto; position:relative; z-index:4;
+  padding-block:20px 32px; padding-left:22px; padding-right:max(22px, env(safe-area-inset-right,0px))}
+.panel-close{position:absolute; right:max(12px, env(safe-area-inset-right,0px)); top:12px}
+.p-k{font-family:var(--font-mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ph, var(--gold)); display:flex; gap:10px; flex-wrap:wrap; padding-right:40px}
+.p-k span+span{color:var(--muted)}
+.panel h2{font-family:var(--font-display); font-weight:700; font-size:19px; line-height:1.2; margin:8px 0 10px; text-wrap:balance; padding-right:30px}
+.panel h3{font-family:var(--font-mono); font-weight:500; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:20px 0 8px}
+.panel p{margin:0 0 8px; max-width:62ch}
+.lead{font-size:14.5px}
+.panel ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px}
+.panel li{position:relative; padding-left:16px}
+.panel li::before{content:""; position:absolute; left:2px; top:8px; width:6px; height:6px; border-radius:1px; background:var(--ph, var(--gold))}
+.gate li::before{background:none; border:1.5px solid var(--good); width:7px; height:7px; top:6px; border-radius:2px}
+.risks li::before{background:var(--risk); border-radius:50%}
+.money li{display:flex; justify-content:space-between; gap:12px}
+.money li span:last-child{font-family:var(--font-mono); font-size:12.5px; white-space:nowrap; color:var(--muted)}
+.linklist button{background:none; border:0; padding:0; cursor:pointer; text-align:left; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px}
+.linklist button:hover{text-decoration-color:var(--gold)}
+.note{font-size:12.5px; color:var(--muted); border-top:1px solid var(--line); padding-top:10px; margin-top:16px}
+.cols{display:grid; grid-template-columns:1fr 1fr; gap:6px 14px}
+.box{background:var(--surface-2); border-radius:10px; padding:12px 14px; display:flex; flex-direction:column; gap:6px}
+.box b{font-weight:600}
+
+/* калькулятор */
+.calc{display:grid; grid-template-columns:1fr 92px; gap:8px 10px; align-items:center}
+.calc label{font-size:13px}
+.calc input{width:100%; border:1px solid var(--line); background:var(--bg); color:var(--fg); border-radius:7px; padding:6px 8px; font-family:var(--font-mono); font-size:13px; text-align:right}
+.res{margin-top:14px; display:flex; flex-direction:column; gap:0; border-top:1px solid var(--line)}
+.res div{display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums}
+.res div span:last-child{font-family:var(--font-mono); font-size:13px}
+.res .big span:last-child{font-size:15px; color:var(--fg); font-weight:500}
+.res .neg span:last-child{color:var(--risk)}
+.res .pos span:last-child{color:var(--good)}
+
+/* ── Переключатель вида ── */
+.seg{display:inline-flex; border:1px solid var(--line); border-radius:9px; padding:2px; background:var(--surface)}
+.seg button{border:0; background:none; padding:5px 12px; border-radius:7px; cursor:pointer; font-size:13px}
+.seg button.on{background:var(--green); color:var(--green-ink)}
+.app[data-view="line"] .map-only{display:none}
+
+/* ── Шкала ── */
+.line{flex:1; min-width:0; overflow:auto; padding-block:18px 28px; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:16px}
+.lgrid{display:grid; grid-template-columns:124px repeat(7, minmax(148px,1fr)); min-width:1160px}
+.lc{padding:10px 12px; border-bottom:1px solid var(--line); border-left:1px solid var(--line); font-size:13px; line-height:1.38; cursor:pointer; min-width:0}
+.lc:hover{background:color-mix(in srgb, var(--ph) 6%, transparent)}
+.lc.sel{background:color-mix(in srgb, var(--ph) 13%, transparent)}
+.lh{border-top:3px solid var(--ph); background:var(--surface); display:flex; flex-direction:column; gap:2px}
+.lh .k{font-family:var(--font-mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--ph)}
+.lh small{font-family:var(--font-mono); font-size:11px; color:var(--muted)}
+.lh b{font-family:var(--font-display); font-weight:500; font-size:13px; line-height:1.25; margin-top:4px; hyphens:auto; -webkit-hyphens:auto; overflow-wrap:anywhere}
+.ll{position:sticky; left:0; z-index:1; background:var(--bg); padding:10px 10px 10px 0; border-bottom:1px solid var(--line);
+  font-family:var(--font-mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.lround{background:var(--surface-2); border-left:1px solid var(--line); border-bottom:1px solid var(--line); padding:7px 12px; font-family:var(--font-mono); font-size:11.5px; letter-spacing:.04em}
+.lround b{font-weight:500; color:var(--gold)}
+.lsec{grid-column:1/-1; font-family:var(--font-display); font-weight:500; font-size:15px; padding:22px 0 8px}
+.lsec small{font-family:var(--font-body); font-weight:400; font-size:12.5px; color:var(--muted); margin-left:8px}
+.bw{height:84px; display:flex; align-items:flex-end; gap:8px}
+.bar{width:30px; background:var(--ph); border-radius:4px 4px 0 0; min-height:3px}
+.bv{font-family:var(--font-mono); font-size:13px; font-variant-numeric:tabular-nums}
+.pill{display:inline-block; border:1px solid color-mix(in srgb, var(--ph) 55%, var(--line)); border-radius:999px; padding:2px 9px; font-size:12px}
+.lnote{font-size:12px; color:var(--muted); margin-top:12px}
+
+/* ── Путь товара и цифры ── */
+.flow{display:flex; align-items:stretch; gap:6px}
+.flow .st{flex:1 1 0; min-width:0; background:var(--surface-2); border-radius:10px; padding:9px 11px; display:flex; flex-direction:column; gap:2px}
+.flow .st b{font-size:13.5px; font-weight:600}
+.flow .st span{font-size:12px; color:var(--muted); line-height:1.3}
+.flow .st:last-child{background:color-mix(in srgb, var(--ph, var(--gold)) 18%, var(--surface-2))}
+.flow .ar{align-self:center; color:var(--ph, var(--gold)); font-family:var(--font-mono); font-size:14px; flex:none}
+.flow.v{flex-direction:column}
+.flow.v .ar{transform:rotate(90deg); align-self:flex-start; margin-left:16px; line-height:1}
+.mt{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.mt div{background:var(--surface-2); border-radius:10px; padding:10px 12px; display:flex; flex-direction:column; gap:2px; min-width:0}
+.mt b{font-family:var(--font-display); font-weight:500; font-size:20px; line-height:1.15; font-variant-numeric:tabular-nums}
+.mt b.txt{font-family:var(--font-body); font-weight:600; font-size:14px}
+.mt span{font-size:12px; color:var(--muted)}
+
+/* ── Показ ── */
+.show{position:fixed; inset:0; z-index:50; background:var(--bg); display:flex; flex-direction:column;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
+.show-top,.show-nav{display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:12px;
+  padding-left:max(20px, env(safe-area-inset-left,0px)); padding-right:max(20px, env(safe-area-inset-right,0px))}
+.show-top{border-bottom:1px solid var(--line)}
+.show-nav{border-top:1px solid var(--line)}
+.show-count{font-family:var(--font-mono); font-size:12px; color:var(--muted); margin-left:auto}
+.show-body{flex:1; overflow:auto; padding-block:32px 40px; padding-left:max(20px, env(safe-area-inset-left,0px)); padding-right:max(20px, env(safe-area-inset-right,0px))}
+.slide{max-width:1080px; margin:0 auto; display:flex; flex-direction:column; gap:22px}
+.slide .p-k{padding-right:0; font-size:12px}
+.slide h2{font-family:var(--font-display); font-weight:700; font-size:clamp(24px, 3.6vw, 42px); line-height:1.08; margin:0; text-wrap:balance}
+.slide .goal{font-size:clamp(15px, 1.7vw, 20px); max-width:60ch; margin:0}
+.slide h3{font-family:var(--font-mono); font-weight:500; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:0 0 10px}
+.slide .mt{grid-template-columns:repeat(4, 1fr)}
+.slide .mt b{font-size:28px}
+.slide .mt b.txt{font-size:16px}
+.s-grid{display:grid; grid-template-columns:1.25fr 1fr; gap:28px}
+.s-grid.three{grid-template-columns:repeat(3, 1fr); gap:14px}
+.slide ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px}
+.slide li{position:relative; padding-left:18px; font-size:15px}
+.slide li::before{content:""; position:absolute; left:2px; top:8px; width:7px; height:7px; border:1.5px solid var(--good); border-radius:2px}
+.lanes{display:grid; grid-template-columns:96px 1fr; gap:9px 14px; margin:0; font-size:15px}
+.lanes dt{font-family:var(--font-mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); padding-top:3px}
+.lanes dd{margin:0}
+.big-box{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 18px; display:flex; flex-direction:column; gap:8px; font-size:15px}
+.big-box b{font-family:var(--font-display); font-weight:500; font-size:15px; color:var(--gold)}
+.dots{display:flex; gap:6px; flex-wrap:wrap; justify-content:center}
+.dots button{width:10px; height:10px; border-radius:5px; border:0; background:var(--line); padding:0; cursor:pointer; transition:width .2s}
+.dots button.on{background:var(--gold); width:26px}
+@media (max-width: 760px){
+  .s-grid,.s-grid.three{grid-template-columns:1fr}
+  .slide .mt{grid-template-columns:1fr 1fr}
+  .slide .flow{flex-direction:column}
+  .slide .flow .ar{transform:rotate(90deg); align-self:flex-start; margin-left:16px; line-height:1}
+  .show-nav .btn{padding:7px 10px}
+}
+
+@media (max-width: 900px){
+  :root{--panel-w:100%}
+  h1{font-size:17px}
+  .sub{display:none}
+  .panel{position:absolute; left:0; right:0; bottom:0; max-height:62%; border-left:0; border-top:1px solid var(--line); border-radius:16px 16px 0 0;
+    box-shadow:0 -6px 24px color-mix(in srgb, var(--fg) 14%, transparent); padding-left:max(18px, env(safe-area-inset-left,0px)); padding-right:max(18px, env(safe-area-inset-right,0px));
+    padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+  .hint{display:none}
+}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+</style>
+
+<div class="app" lang="ru">
+  <header class="top">
+    <div class="top-row">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" fill="var(--green)"/>
+          <path d="M20 31V17" stroke="var(--green-ink)" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="M20 20c-5 0-8-3-8-8 5 0 8 3 8 8z" fill="var(--green-ink)"/>
+          <path d="M20 24c5 0 8-3 8-8-5 0-8 3-8 8z" fill="var(--green-ink)"/>
+          <path d="M11 31h18" stroke="var(--green-ink)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-text">
+          <div class="eyebrow">КУТ АЗЫК · рабочее название</div>
+          <h1>Карта запуска</h1>
+          <div class="sub">Овощи первой необходимости с Сарыөзена до подъезда · внутренняя карта для партнёров · версия 27.11.2026</div>
+        </div>
+      </div>
+      <div class="tools">
+        <div class="seg" role="group" aria-label="Вид">
+          <button type="button" data-view="map" class="on">Карта</button>
+          <button type="button" data-view="line">Шкала</button>
+        </div>
+        <button class="btn map-only" id="b-expand" type="button">Развернуть всё</button>
+        <button class="btn map-only" id="b-collapse" type="button">Свернуть</button>
+        <button class="btn map-only" id="b-fit" type="button">Целиком</button>
+        <button class="btn" id="b-calc" type="button">Экономика выдачи</button>
+        <button class="btn primary" id="b-show" type="button">Показать партнёру</button>
+      </div>
+    </div>
+    <div class="timeline-wrap"><div class="timeline" id="timeline"></div></div>
+  </header>
+  <div class="body">
+    <div class="stage" id="stage">
+      <div class="world" id="world"><svg class="links" id="links"></svg></div>
+      <div class="zoom">
+        <button class="btn icon" id="z-in" type="button" aria-label="Приблизить">+</button>
+        <button class="btn icon" id="z-out" type="button" aria-label="Отдалить">−</button>
+      </div>
+      <div class="hint">Нажмите на этап или направление, чтобы раскрыть. Тяните холст мышью, масштаб: ± или Ctrl + колесо.</div>
+    </div>
+    <section class="line" id="line" hidden aria-label="Шкала времени"></section>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+  <div class="show" id="show" hidden role="dialog" aria-modal="true" aria-label="Показ плана">
+    <div class="show-top">
+      <div class="eyebrow">КУТ АЗЫК · план запуска</div>
+      <div class="show-count" id="show-count"></div>
+      <button class="btn icon" id="show-close" type="button" aria-label="Закрыть показ">×</button>
+    </div>
+    <div class="show-body" id="show-body"></div>
+    <div class="show-nav">
+      <button class="btn" id="show-prev" type="button">← Назад</button>
+      <div class="dots" id="show-dots"></div>
+      <button class="btn primary" id="show-next" type="button">Дальше →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const ROUNDS = {
+  0:{name:'Раунд 0', sub:'свои деньги', text:'Вкладываем из своих карманов. Деньги в основном уходят в закупку и возвращаются с продаж в ту же неделю.'},
+  1:{name:'Раунд 1', sub:'прибыль + партнёр', text:'Растём на прибыли. Если нужен склад и холодильник быстрее, ищем партнёра или небольшой заём под понятные цифры.'},
+  2:{name:'Раунд 2', sub:'внешние деньги', text:'Маркетплейс и приложение требуют разработки. Идём к инвестору или грантодателю с цифрами за полгода.'}
+};
+
+const PHASES = [
+{ id:'w1', chip:'Неделя 1', dates:'30 ноя – 6 дек', tone:'--ph1', round:0,
+  title:'Разведка и договорённости',
+  goal:'Понять цены, найти надёжных оптовиков на Сарыөзене и договориться с тремя домкомами о месте и времени выдачи.',
+  budget:[['Весы, мешки-сетки, пакеты, маркер','4–6 тыс. сом'],['Печать объявлений на подъезды','1–2 тыс. сом'],['Бензин на выезды','1–2 тыс. сом']],
+  gate:['Три домкома согласны: есть место, время и чат дома','Есть 2–3 оптовика с ценами и условиями по браку','Наша цена ниже магазина у дома хотя бы на 15–20%'],
+  risks:['Разница с магазином оказалась маленькой, тогда ищем другой рынок или фермера','Домком хочет оплату, заранее решаем, что ему предложить'],
+  dirs:[
+    {t:'Закупка на Сарыөзене', tasks:['Два выезда утром: оптовые цены на картофель, лук, капусту, морковь, свёклу','Найти 2–3 оптовиков, записать контакты, минимальную партию и как меняют брак','Узнать, кто из них сам берёт у фермеров и из каких сёл','Сфотографировать ценники для будущей рекламы']},
+    {t:'Цены для сравнения', tasks:['Снять розничные цены в магазинах у трёх пилотных домов','Снять цены на ближайшем базаре','Свести в таблицу: магазин / базар / Сарыөзен / наша цена']},
+    {t:'Домкомы и место выдачи', tasks:['Встречи с тремя домкомами','Договориться о тёплом месте выдачи: помещение домкома, холл, подвал','Выбрать день и окно выдачи, например суббота 10:00–13:00','Решить, что получает домком: бесплатный набор, процент или помощь дому']},
+    {t:'Канал заказов', tasks:['Отдельный номер WhatsApp для заказов','Страница в Instagram: кто мы, откуда овощи, цены','Карточка-прайс: «Набор на неделю» и позиции по весу','Форма предзаказа и опрос: сколько семья тратит на овощи в неделю и где покупает']},
+    {t:'Учёт и оформление', tasks:['Таблица: заказы, закупка, выручка, расходы, прибыль','Оплата наличными и переводом по QR','Консультация бухгалтера: ИП или патент, подходит ли налог заготовителя 0,5%']}
+  ]},
+{ id:'w2', chip:'Неделя 2', dates:'7 – 13 дек', tone:'--ph1', round:0,
+  title:'Первая поставка',
+  goal:'Провести первую выдачу в трёх домах по предзаказу и посчитать реальную прибыль одной выдачи.',
+  budget:[['Оборотные на закупку под заказы','25–40 тыс. сом'],['Транспорт на выдачу','2–3 тыс. сом']],
+  gate:['Выдача прошла без потерь и путаницы с заказами','Есть 20–40 заказов на три дома','Посчитана прибыль или убыток выдачи с учётом транспорта'],
+  risks:['Мороз: картофель и капусту нельзя держать ниже −2 °C, везём в тёплой машине и выдаём в помещении','Часть людей не пришла за заказом, нужно правило: звонок и вторая попытка в тот же день'],
+  dirs:[
+    {t:'Сбор заказов', tasks:['Пн: объявления в подъездах и сообщение в чатах трёх домов','До ср 20:00 принимаем предзаказы','Ср вечером напоминание и итоговый список по квартирам']},
+    {t:'Закупка и фасовка', tasks:['Чт утром закупка на Сарыөзене под заказы плюс 10% запаса','Чт вечером фасуем по заказам и подписываем номера квартир','Откладываем некрасивый товар отдельно, не кладём в заказы']},
+    {t:'Выдача', tasks:['Сб 10:00–13:00 в тёплом месте у домкома','Оплата при получении, по QR или наличными','Пожилым доносим до двери за небольшую доплату']},
+    {t:'Обратная связь', tasks:['Опрос из трёх вопросов: цена, качество, удобство','Фото и короткое видео для Instagram','Записать прибыль, время и все проблемы выдачи']}
+  ]},
+{ id:'w3', chip:'Неделя 3', dates:'14 – 20 дек', tone:'--ph1', round:0,
+  title:'Повтор и отладка',
+  goal:'Повторить выдачу, проверить, возвращаются ли покупатели, и найти первых агентов в домах.',
+  budget:[['Оборотные на закупку','25–40 тыс. сом'],['Агентам за заказ','20–30 сом за заказ']],
+  gate:['Не меньше трети первых покупателей заказали снова','В каждом доме есть человек, который принимает заказы'],
+  risks:['Качество у оптовика скачет, держим запасного поставщика','Агент пропал, договорённость только за заказ, без оклада'],
+  dirs:[
+    {t:'Вторая выдача', tasks:['Тот же цикл: заказы до среды, закупка в четверг, выдача в субботу','Исправить то, что мешало на первой выдаче']},
+    {t:'Агенты в домах', tasks:['Найти в каждом доме агента: пенсионер, мама в декрете или студент','Агент принимает заказы, помогает на выдаче и получает за каждый заказ','Простая памятка агенту: как принимать заказ и что делать с жалобой']},
+    {t:'Ассортимент', tasks:['Добавить 1–2 позиции по просьбам жителей, только то, что не портится: яблоки, чеснок','Сравнить качество двух оптовиков на одной позиции']},
+    {t:'Сарафан и реклама', tasks:['«Приведи соседа»: скидка обоим','Отзывы жителей в Instagram','Видео: цены на Сарыөзене против цен у дома']}
+  ]},
+{ id:'w4', chip:'Неделя 4', dates:'21 – 27 дек', tone:'--ph1', round:0,
+  title:'Итоги месяца и решение',
+  goal:'Сделать предновогоднюю выдачу и решить вместе с партнёрами, растём дальше или меняем схему.',
+  budget:[['Оборотные на закупку, спрос перед Новым годом выше','30–50 тыс. сом']],
+  gate:['Не меньше 40% покупателей заказывали больше одного раза','Выдача приносит прибыль после транспорта и агентов','Домкомы готовы продолжать и советуют соседние дома'],
+  risks:['Новогодние праздники: в первые дни января выдачу лучше пропустить'],
+  dirs:[
+    {t:'Предновогодняя выдача', tasks:['Расширенный набор к праздникам: больше картофеля, моркови, лука','Выдача до 28 декабря']},
+    {t:'Цифры месяца', tasks:['Всего заказов и сколько повторных','Средний чек и прибыль на один заказ','Сколько сэкономила семья по сравнению с магазином','Сколько часов ушло на одну выдачу']},
+    {t:'Решение партнёров', tasks:['Продолжаем, меняем или останавливаемся','Распределяем роли троих партнёров','Выбираем следующие дома и районы на январь–февраль']}
+  ]},
+{ id:'m23', chip:'Месяцы 2–3', dates:'янв – фев 2027', tone:'--ph2', round:0,
+  title:'Свой район',
+  goal:'Вырасти с трёх домов до 10–15 в одном-двух районах и перейти на две выдачи в неделю.',
+  budget:[['Оборотные на закупку','60–100 тыс. сом'],['Наёмный водитель с Портером','15–20 тыс. сом в месяц'],['Таргет в Instagram','5–10 тыс. сом в месяц'],['Оформление ИП и счёта','по тарифу банка']],
+  gate:['150–250 заказов в месяц','Две выдачи в неделю идут стабильно','Хотя бы 2 фермера продают нам напрямую'],
+  risks:['Один человек не тянет фасовку на 15 домов, нужен помощник на четверг','Наёмный водитель подводит, держим запасного'],
+  dirs:[
+    {t:'Новые дома', tasks:['10–15 домов по рекомендации первых домкомов','Две выдачи в неделю: среда и суббота']},
+    {t:'Агенты и водитель', tasks:['Агент в каждом доме по единым правилам','Наёмный водитель с машиной, без своей машины и её ремонта','Оплата водителю за смену плюс доплата за лишние километры']},
+    {t:'Прямо от фермеров', tasks:['Через партнёра со связями в сельхозлизинге выходим на 3–5 хозяйств Чуйской области','Сравниваем цены фермеров с Сарыөзеном','Районные управления подсказывают, кто что выращивает']},
+    {t:'Заказы и оплата', tasks:['Приём заказов через бота в WhatsApp или Telegram, или через простую страницу','Общая база клиентов и история заказов','Расчётный счёт и QR-оплата от банка']},
+    {t:'Ассортимент и реклама', tasks:['Добавляем яйца, крупы, муку, сезонные фрукты','Таргет в Instagram на районы пилота']}
+  ]},
+{ id:'m46', chip:'Месяцы 4–6', dates:'мар – май 2027', tone:'--ph3', round:1,
+  title:'Своя логистика',
+  goal:'Завести склад-перевалку на окраине, возить из районов попутным транспортом и начать переход на комиссию.',
+  budget:[['Аренда двора или помещения на окраине','≈10 тыс. сом в месяц'],['Стеллажи, утепление, весы','30–60 тыс. сом разово'],['Холодильник для молочки','по цене модели'],['Сайт-витрина','смета подрядчика']],
+  gate:['800–1000 заказов в месяц','Склад окупается за счёт дешёвой закупки','10 и больше фермеров в базе'],
+  risks:['Попутный перевозчик сорвал рейс, нужны 2–3 запасных','Молочка без холода: продаём только с холодильником и от проверенного производителя'],
+  dirs:[
+    {t:'Склад-перевалка', tasks:['Двор частного дома или лёгкая постройка на окраине Бишкека или в ближнем селе','Не в центре: дешевле аренда и нет пробок','Утепление на зиму, стеллажи, учёт остатков']},
+    {t:'Попутные грузовики', tasks:['Своя группа WhatsApp для перевозчиков из районов: Панфиловский, Жайыл, Московский','Даём им обратный груз в Бишкек, им выгодно, нам дешевле','Копим груз по району и отправляем одной машиной']},
+    {t:'Точки выдачи', tasks:['30–50 домов','3–5 постоянных точек выдачи: помещения домкомов, магазинчики-партнёры']},
+    {t:'Переход на комиссию', tasks:['Часть фермеров продаёт через нас: цену ставит фермер, мы берём комиссию','Деньги покупателя держим до получения товара, это и есть гарантия','Фермер получает деньги после того, как покупатель принял товар']},
+    {t:'Сайт и команда', tasks:['Сайт-витрина: каталог, корзина, выбор точки выдачи','Урезать ТЗ КУТ АЗЫК до первой версии','Оператор-диспетчер на заказы','Тест молочки: сыр и кефир от одного проверенного производителя']}
+  ]},
+{ id:'m712', chip:'Месяцы 7–12', dates:'июн – дек 2027', tone:'--ph4', round:2,
+  title:'Маркетплейс',
+  goal:'Фермеры сами выставляют товар, площадка зарабатывает на комиссии и доставке. Выходим на всю Чуйскую область.',
+  budget:[['Маркетплейс и приложение','смета разработчиков по ТЗ'],['Рефрижератор или холодильная камера','по предложениям'],['Пилот постаматов во дворах','2–3 штуки']],
+  gate:['Комиссия становится основным доходом','Работают ночная развозка и выдача утром','Есть пакет для инвестора: цифры за год'],
+  risks:['Разработка затягивается, запускаем по частям, первым идёт кабинет фермера','Мясо и молоко требуют проверки качества и холода, запускаем после проверки'],
+  dirs:[
+    {t:'Платформа', tasks:['Фермеры регистрируются и сами ставят цену и объём','Рейтинги и отзывы, фермеры борются за баллы','Оплата через эквайринг банка, деньги фермеру после получения','Приложение, сначала Android']},
+    {t:'Доставка нового уровня', tasks:['Ночная развозка по точкам, когда нет пробок','Пилот постаматов во дворах: код или номер телефона, ячейка открывается','Электрические грузовички, когда станут доступнее']},
+    {t:'Новые покупатели', tasks:['Кафе, столовые, детсады: оптовые заказы','Вся Чуйская область']},
+    {t:'Холод и сложные товары', tasks:['Рефрижератор и холодильная камера','Мясо и молоко после проверки качества','Шоковая заморозка для дальних поставок']},
+    {t:'Деньги и рост', tasks:['Пакет для инвестора или гранта','Юридическая проверка модели маркетплейса','Дальше по ТЗ: другие области, затем Казахстан и Узбекистан']}
+  ]}
+];
+
+/* ── сквозные дорожки, цифры роста и путь товара ── */
+const LANES=[['buy','Закупка'],['sell','Продажи'],['logi','Доставка'],['money','Деньги'],['team','Команда']];
+const METRICS=[['homes','Домов и точек выдачи'],['orders','Заказов в неделю'],['farmers','Фермеров напрямую']];
+const FLOW_START=[['Фермер','сёла Чуйской области'],['Сарыөзен','оптовики, закупка в четверг'],['Наша машина','фасовка по квартирам'],['Домком','тёплое место выдачи'],['Семья','забирает в субботу']];
+const EXTRA={
+  w1:{lanes:{buy:'Цены и 2–3 оптовика на Сарыөзене',sell:'Три домкома, WhatsApp, Instagram, форма предзаказа',logi:'Своя или знакомая машина, весы, тара',money:'Свои деньги, таблица учёта',team:'Трое партнёров делают всё сами'},
+      flow:FLOW_START, m:{homes:3,orders:0,farmers:0,model:'Подготовка'}},
+  w2:{lanes:{buy:'Закупка под заказы плюс 10% запаса',sell:'Объявления в подъездах, предзаказ до среды',logi:'Фасовка в четверг, выдача в субботу',money:'Первая прибыль или убыток выдачи',team:'Партнёры на фасовке и выдаче'},
+      flow:FLOW_START, m:{homes:3,orders:30,farmers:0,model:'Перепродажа'}},
+  w3:{lanes:{buy:'Запасной оптовик, сравнение качества',sell:'«Приведи соседа», отзывы, видео с рынка',logi:'Вторая выдача по исправленной схеме',money:'Агентам 20–30 сом за заказ',team:'Агент в каждом доме'},
+      flow:[['Фермер','сёла Чуйской области'],['Сарыөзен','два оптовика'],['Наша машина','фасовка по квартирам'],['Агент в доме','собирает заказы'],['Семья','забирает в субботу']], m:{homes:3,orders:40,farmers:0,model:'Перепродажа'}},
+  w4:{lanes:{buy:'Расширенный набор перед Новым годом',sell:'Цель: 40% повторных заказов',logi:'Выдача до 28 декабря',money:'Цифры месяца: чек, прибыль, экономия семьи',team:'Решение и роли партнёров'},
+      flow:[['Фермер','сёла Чуйской области'],['Сарыөзен','два оптовика'],['Наша машина','праздничный набор'],['Агент в доме','собирает заказы'],['Семья','выдача до 28.12']], m:{homes:3,orders:50,farmers:0,model:'Перепродажа'}},
+  m23:{lanes:{buy:'Первые 2–5 фермеров напрямую',sell:'10–15 домов, таргет по районам',logi:'Наёмный водитель с Портером, 2 выдачи в неделю',money:'ИП, расчётный счёт, QR-оплата',team:'Сеть агентов, помощник на фасовку'},
+      flow:[['Фермер или Сарыөзен','2–5 хозяйств напрямую'],['Наёмный Портер','среда и суббота'],['Агент в доме','заказы через бота'],['Семья','15 домов в 1–2 районах']], m:{homes:15,orders:60,farmers:2,model:'Перепродажа'}},
+  m46:{lanes:{buy:'Попутные грузовики из районов',sell:'50 домов, 3–5 точек выдачи, сайт-витрина',logi:'Склад-перевалка на окраине Бишкека',money:'Часть товара на комиссии, деньги держим до получения',team:'Оператор-диспетчер'},
+      flow:[['Фермер','Панфиловский, Жайыл, Московский'],['Попутный грузовик','обратный груз в Бишкек'],['Склад на окраине','копим и сортируем'],['Точка выдачи','домком или магазин-партнёр'],['Семья','50 домов']], m:{homes:50,orders:230,farmers:10,model:'Перепродажа + комиссия'}},
+  m712:{lanes:{buy:'Фермеры сами выставляют товар и цену',sell:'Маркетплейс, приложение, кафе и столовые',logi:'Ночная развозка, постаматы, холод',money:'Комиссия и доставка, внешний раунд',team:'Разработчики по ТЗ, поддержка'},
+      flow:[['Фермер','сам ставит цену'],['Платформа','держит деньги до получения'],['Склад и холод','вся Чуйская область'],['Ночная развозка','без пробок'],['Постамат или точка','утром забрать по коду']], m:{homes:100,orders:700,farmers:30,model:'Комиссия + доставка'}}
+};
+PHASES.forEach(p=>Object.assign(p,EXTRA[p.id]));
+function flowHTML(steps,tone,vertical){
+  return `<div class="flow${vertical?' v':''}"${tone?` style="--ph:var(${tone})"`:''}>`+
+    steps.map(s=>`<div class="st"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('<span class="ar" aria-hidden="true">→</span>')+`</div>`;
+}
+const fmtM=(k,v)=>k==='homes'&&v>=100?'100+':(k==='farmers'&&v>=30?'30+':(v===0?'—':String(v)));
+function metricsHTML(p){
+  return `<div class="mt">${METRICS.map(([k,l])=>`<div><b>${fmtM(k,p.m[k])}</b><span>${l}</span></div>`).join('')}<div><b class="txt">${esc(p.m.model)}</b><span>Модель дохода</span></div></div>`;
+}
+
+/* ── дерево ── */
+const COLX=[0,260,560,850], WIDTH=[210,250,240,300];
+const nodes=new Map();
+function add(n,parent){ n.parent=parent||null; n.children=n.children||[]; nodes.set(n.id,n); if(parent) parent.children.push(n); return n; }
+const ROOT=add({id:'root',type:'root',depth:0});
+PHASES.forEach(p=>{
+  const pn=add({id:p.id,type:'phase',depth:1,data:p,tone:p.tone},ROOT);
+  p.dirs.forEach((d,i)=>{
+    const dn=add({id:p.id+'-d'+i,type:'dir',depth:2,data:d,phase:p,tone:p.tone},pn);
+    d.tasks.forEach((t,j)=>add({id:dn.id+'-t'+j,type:'task',depth:3,data:t,phase:p,dir:d,tone:p.tone},dn));
+  });
+});
+
+const expanded=new Set(['root','w1']);
+const world=document.getElementById('world'), svg=document.getElementById('links'), stage=document.getElementById('stage');
+const panel=document.getElementById('panel');
+let selected='root';
+const view={x:24,y:24,s:1};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function nodeHTML(n){
+  if(n.type==='root') return `<div class="t">КУТ АЗЫК</div><div class="s">От подъезда к маркетплейсу: 4 недели, затем 2–3, 6 и 12 месяцев</div>`;
+  if(n.type==='phase'){ const p=n.data, r=ROUNDS[p.round];
+    return `<div class="k"><span>${esc(p.chip)}</span><span>${esc(p.dates)}</span></div><div class="t">${esc(p.title)}</div>
+    <div class="f"><span>${r.name} · ${r.sub}</span><span class="tog">${expanded.has(n.id)?'−':'+'} ${p.dirs.length}</span></div>`; }
+  if(n.type==='dir') return `<span class="dot"></span><span class="t">${esc(n.data.t)}</span><span class="c">${expanded.has(n.id)?'−':'+'} ${n.data.tasks.length}</span>`;
+  return esc(n.data);
+}
+function ensureEl(n){
+  if(n.el) return n.el;
+  const el=document.createElement('button'); el.type='button';
+  el.className='node n-'+n.type+' enter'; el.style.width=WIDTH[n.depth]+'px';
+  if(n.tone) el.style.setProperty('--ph','var('+n.tone+')');
+  el.dataset.id=n.id; el.innerHTML=nodeHTML(n);
+  world.appendChild(el); n.el=el;
+  return el;
+}
+function refresh(n){ if(n.el){ n.el.innerHTML=nodeHTML(n); n.el.classList.toggle('open',expanded.has(n.id)); n.el.classList.toggle('sel',n.id===selected);} }
+const kids=n=>expanded.has(n.id)?n.children:[];
+const GAP={0:0,1:14,2:10,3:6}, AFTER={1:20,2:14};
+let cursor=0, visible=[];
+function shift(n,dy){ n.ty+=dy; kids(n).forEach(k=>shift(k,dy)); }
+function place(n){
+  visible.push(n); const el=ensureEl(n); refresh(n);
+  n.w=WIDTH[n.depth]; n.h=el.offsetHeight; n.tx=COLX[n.depth];
+  const start=cursor, ks=kids(n);
+  if(!ks.length){ n.ty=cursor; cursor+=n.h+GAP[n.depth]; return; }
+  ks.forEach(place);
+  const a=ks[0], b=ks[ks.length-1];
+  n.ty=((a.ty+a.h/2)+(b.ty+b.h/2))/2-n.h/2;
+  if(n.ty<start){ const d=start-n.ty; shift(n,d); cursor+=d; }
+  cursor=Math.max(cursor,n.ty+n.h+GAP[n.depth]);
+  if(AFTER[n.depth]) cursor+=AFTER[n.depth];
+}
+function layout(anchorId){
+  const anchor=anchorId?nodes.get(anchorId):null;
+  const before=anchor&&anchor.ty!=null?anchor.ty:null;
+  visible=[]; cursor=0; place(ROOT);
+  const vis=new Set(visible.map(n=>n.id));
+  nodes.forEach(n=>{ if(n.el&&!vis.has(n.id)){ n.el.remove(); n.el=null; } });
+  let maxX=0,maxY=0;
+  visible.forEach(n=>{ n.el.style.transform=`translate(${n.tx}px,${n.ty}px)`; maxX=Math.max(maxX,n.tx+n.w); maxY=Math.max(maxY,n.ty+n.h); });
+  svg.setAttribute('width',maxX+40); svg.setAttribute('height',maxY+40);
+  drawLinks();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>world.querySelectorAll('.node.enter').forEach(e=>e.classList.remove('enter'))));
+  // нажатый узел остаётся на том же месте экрана
+  if(before!=null){ view.y-=(anchor.ty-before)*view.s; setView(false); }
+}
+function drawLinks(){
+  let h='';
+  visible.forEach(n=>{ const p=n.parent; if(!p) return;
+    const x1=p.tx+p.w, y1=p.ty+p.h/2, x2=n.tx-2, y2=n.ty+n.h/2, m=(x1+x2)/2;
+    const op=n.type==='task'?.5:.85;
+    h+=`<path d="M${x1} ${y1}C${m} ${y1},${m} ${y2},${x2} ${y2}" style="stroke:var(${n.tone||'--line'});opacity:${op}"/>`; });
+  svg.innerHTML=h;
+}
+function applyView(){ world.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.s})`; }
+function setView(glide){ world.classList.toggle('glide',!!glide&&!reduce); applyView(); }
+function bounds(){ let a=1e9,b=1e9,c=-1e9,d=-1e9; visible.forEach(n=>{a=Math.min(a,n.tx);b=Math.min(b,n.ty);c=Math.max(c,n.tx+n.w);d=Math.max(d,n.ty+n.h);}); return {x:a,y:b,w:c-a,h:d-b}; }
+function fit(minS,glide=true){
+  const r=stage.getBoundingClientRect(), B=bounds();
+  let s=Math.min(1,(r.width-48)/B.w,(r.height-48)/B.h); s=Math.max(minS||0.3,s);
+  view.s=s; view.x=Math.max(24,(r.width-B.w*s)/2)-B.x*s;
+  view.y=(B.h*s<r.height-48)?(r.height-B.h*s)/2-B.y*s:24-B.y*s;
+  setView(glide);
+}
+function centerOn(n){
+  const r=stage.getBoundingClientRect(), s=view.s;
+  view.x=Math.min(24,r.width*0.1-n.tx*s); view.y=r.height*0.16-n.ty*s; setView(true);
+}
+
+/* ── клики ── */
+world.addEventListener('click',e=>{
+  if(dragMoved) return;
+  const el=e.target.closest('.node'); if(!el) return;
+  const n=nodes.get(el.dataset.id);
+  select(n.id);
+  if(n.children.length){ expanded.has(n.id)?collapseDeep(n):expanded.add(n.id); layout(n.id); }
+});
+function collapseDeep(n){ expanded.delete(n.id); n.children.forEach(collapseDeep); }
+function select(id){
+  const prev=nodes.get(selected); selected=id; if(prev) refresh(prev); refresh(nodes.get(id));
+  renderPanel(nodes.get(id)); markChips();
+}
+function focusPhase(id){
+  if(mode==='line'){ selectLine(id,true); return; }
+  PHASES.forEach(p=>{ if(p.id!==id) collapseDeep(nodes.get(p.id)); });
+  const n=nodes.get(id); expanded.add(id); n.children.forEach(c=>expanded.add(c.id));
+  select(id); layout(); centerOn(n);
+}
+
+/* ── панель ── */
+function phaseHead(p){ return `<div class="p-k" style="--ph:var(${p.tone})"><span>${esc(p.chip)}</span><span>${esc(p.dates)}</span><span>${ROUNDS[p.round].name} · ${ROUNDS[p.round].sub}</span></div>`; }
+const closeBtn=`<button class="btn icon panel-close" type="button" id="p-close" aria-label="Закрыть панель">×</button>`;
+function renderPanel(n){
+  panel.hidden=false; panel.style.removeProperty('--ph');
+  let h=closeBtn;
+  if(n.type==='root'){
+    h+=`<div class="p-k"><span>Суть проекта</span></div><h2>Овощи с оптового рынка до подъезда, дешевле магазина у дома</h2>
+    <p class="lead">Магазины у дома и рынки Бишкека продают продукты первой необходимости с большой наценкой. Мы закупаем на Сарыөзене, где работают оптовики, которые берут у фермеров, и привозим заказы прямо в дом через домком и агентов.</p>
+    <h3>Как зарабатываем</h3>
+    <div class="cols"><div class="box"><b>Сначала</b><span>Закупаем сами и перепродаём с небольшой наценкой. Всё вручную, без сайта.</span></div>
+    <div class="box"><b>Потом</b><span>Фермеры продают через площадку, мы берём комиссию и плату за доставку.</span></div></div>
+    <h3>С чего стартуем</h3>
+    <ul><li>Три дома, где домкомы уже готовы к разговору</li><li>Картофель, лук, капуста, морковь, свёкла: хранятся, нужны каждой семье, просто фасовать</li><li>«Набор на неделю» и позиции на вес, без мешков по 50 кг: в квартире негде хранить</li><li>Мясо и молоко позже, когда будет холод и проверка качества</li></ul>
+    <h3>Раунды</h3><ul class="linklist">${Object.values(ROUNDS).map(r=>`<li><b>${r.name} · ${r.sub}.</b> ${r.text}</li>`).join('')}</ul>
+    <h3>Этапы</h3><ul class="linklist">${PHASES.map(p=>`<li style="--ph:var(${p.tone})"><button type="button" data-go="${p.id}">${esc(p.chip)}: ${esc(p.title)}</button></li>`).join('')}</ul>
+    <p class="note">Суммы в карте — прикидка на старт, их нужно заменить реальными после первой недели. Роли партнёров добавим, когда распределите.</p>`;
+  } else if(n.type==='phase'){
+    const p=n.data; panel.style.setProperty('--ph','var('+p.tone+')');
+    h+=phaseHead(p)+`<h2>${esc(p.title)}</h2><p class="lead">${esc(p.goal)}</p>
+    <h3>Путь товара</h3>${flowHTML(p.flow,p.tone,true)}
+    <h3>Цифры этапа, план</h3>${metricsHTML(p)}
+    <h3>Направления</h3><ul class="linklist">${p.dirs.map((d,i)=>`<li><button type="button" data-dir="${p.id}-d${i}">${esc(d.t)}</button> <span style="color:var(--muted)">· ${d.tasks.length}</span></li>`).join('')}</ul>
+    <h3>Деньги, прикидка</h3><ul class="money">${p.budget.map(b=>`<li><span>${esc(b[0])}</span><span>${esc(b[1])}</span></li>`).join('')}</ul>
+    <h3>Переходим дальше, если</h3><ul class="gate">${p.gate.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>
+    <h3>Риски</h3><ul class="risks">${p.risks.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`;
+    const i=PHASES.indexOf(p);
+    h+=`<p class="note">${i>0?`<button class="btn" type="button" data-go="${PHASES[i-1].id}">← ${esc(PHASES[i-1].chip)}</button> `:''}${i<PHASES.length-1?`<button class="btn" type="button" data-go="${PHASES[i+1].id}">${esc(PHASES[i+1].chip)} →</button>`:''}</p>`;
+  } else if(n.type==='dir'){
+    const p=n.phase; panel.style.setProperty('--ph','var('+p.tone+')');
+    h+=phaseHead(p)+`<h2>${esc(n.data.t)}</h2><ul>${n.data.tasks.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+    <p class="note">Этап: <button class="btn" type="button" data-go="${p.id}">${esc(p.chip)} · ${esc(p.title)}</button></p>`;
+  } else {
+    const p=n.phase; panel.style.setProperty('--ph','var('+p.tone+')');
+    h+=phaseHead(p)+`<h2>${esc(n.data)}</h2><p>Направление: <b>${esc(n.dir.t)}</b></p>
+    <p class="note"><button class="btn" type="button" data-dir="${n.parent.id}">Все задачи направления</button></p>`;
+  }
+  panel.innerHTML=h;
+}
+function renderCalc(){
+  panel.hidden=false; panel.style.removeProperty('--ph');
+  const F=[['c-orders','Заказов за одну выдачу',30],['c-check','Средний чек, сом',800],['c-markup','Наценка к цене Сарыөзена, %',25],['c-week','Выдач в неделю',1],['c-trans','Транспорт за выдачу, сом',2500],['c-agent','Агенту за заказ, сом',25],['c-loss','Брак и потери, % закупки',3],['c-store','Магазин дороже нашей цены, %',20]];
+  panel.innerHTML=closeBtn+`<div class="p-k"><span>Калькулятор</span><span>примерные цифры</span></div><h2>Экономика одной выдачи</h2>
+  <p>Подставьте свои цифры после первой закупки. Расчёт сразу обновится.</p>
+  <div class="calc">${F.map(f=>`<label for="${f[0]}">${f[1]}</label><input id="${f[0]}" type="number" inputmode="decimal" min="0" value="${f[2]}">`).join('')}</div>
+  <div class="res" id="c-res"></div>
+  <p class="note">Наценка считается к закупочной цене. Прибыль за месяц: прибыль выдачи × выдач в неделю × 4,3.</p>`;
+  panel.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc)); calc();
+}
+function calc(){
+  const v=id=>Math.max(0,parseFloat(document.getElementById(id).value)||0);
+  const o=v('c-orders'), ch=v('c-check'), m=v('c-markup')/100, wk=v('c-week'), tr=v('c-trans'), ag=v('c-agent'), ls=v('c-loss')/100, st=v('c-store')/100;
+  const rev=o*ch, buy=rev/(1+m), gross=rev-buy, loss=buy*ls, agent=o*ag, prof=gross-loss-tr-agent, month=prof*wk*4.3;
+  const perOrder=ch*m/(1+m)-ch/(1+m)*ls-ag, be=perOrder>0?Math.ceil(tr/perOrder):null;
+  const f=x=>Math.round(x).toLocaleString('ru-RU')+' сом';
+  document.getElementById('c-res').innerHTML=`
+  <div><span>Выручка</span><span>${f(rev)}</span></div>
+  <div><span>Закупка на рынке</span><span>${f(buy)}</span></div>
+  <div><span>Брак и потери</span><span>${f(loss)}</span></div>
+  <div><span>Транспорт</span><span>${f(tr)}</span></div>
+  <div><span>Агентам</span><span>${f(agent)}</span></div>
+  <div class="big ${prof<0?'neg':'pos'}"><span>Прибыль за выдачу</span><span>${f(prof)}</span></div>
+  <div class="big ${month<0?'neg':'pos'}"><span>Прибыль за месяц</span><span>${f(month)}</span></div>
+  <div><span>Безубыточность</span><span>${be!=null?'от '+be+' заказов':'не выходит'}</span></div>
+  <div><span>Семья экономит за заказ</span><span>≈ ${f(ch*st)}</span></div>`;
+}
+panel.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.id==='p-close'){ panel.hidden=true; return; }
+  if(b.dataset.go) focusPhase(b.dataset.go);
+  if(b.dataset.dir){ const d=nodes.get(b.dataset.dir); expanded.add(d.parent.id); expanded.add(d.id); select(d.id); layout(); centerOn(d.parent); }
+});
+
+/* ── лента этапов ── */
+const tl=document.getElementById('timeline');
+tl.innerHTML=[0,1,2].map(r=>`<div class="round"><div class="round-label"><b>${ROUNDS[r].name}</b>${ROUNDS[r].sub}</div><div class="round-chips">${
+  PHASES.filter(p=>p.round===r).map(p=>`<button class="chip" type="button" data-go="${p.id}" style="--ph:var(${p.tone})"><i></i>${esc(p.chip)} <small>${esc(p.dates)}</small></button>`).join('')}</div></div>`).join('');
+tl.addEventListener('click',e=>{ const b=e.target.closest('[data-go]'); if(b) focusPhase(b.dataset.go); });
+function markChips(){ const n=nodes.get(selected); const pid=n.type==='phase'?n.id:(n.phase?n.phase.id:null); tl.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.go===pid)); }
+
+/* ── кнопки ── */
+document.getElementById('b-expand').onclick=()=>{ nodes.forEach(n=>{ if(n.type!=='task') expanded.add(n.id); }); layout(); fit(0.3); };
+document.getElementById('b-collapse').onclick=()=>{ expanded.clear(); expanded.add('root'); layout(); fit(0.5); };
+document.getElementById('b-fit').onclick=()=>fit(0.25);
+document.getElementById('b-calc').onclick=renderCalc;
+function zoomAt(f,cx,cy){ const r=stage.getBoundingClientRect(); cx=cx??r.width/2; cy=cy??r.height/2;
+  world.classList.remove('glide'); const s=Math.min(2,Math.max(0.2,view.s*f)); view.x=cx-(cx-view.x)*(s/view.s); view.y=cy-(cy-view.y)*(s/view.s); view.s=s; applyView(); }
+document.getElementById('z-in').onclick=()=>zoomAt(1.2);
+document.getElementById('z-out').onclick=()=>zoomAt(1/1.2);
+
+/* ── перетаскивание и масштаб ── */
+const pts=new Map(); let dragMoved=false, last=null, pinch=null;
+stage.addEventListener('pointerdown',e=>{
+  if(e.target.closest('.zoom')) return;
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY}); dragMoved=false; last={x:e.clientX,y:e.clientY};
+  if(pts.size===2){ const [a,b]=[...pts.values()]; pinch={d:Math.hypot(a.x-b.x,a.y-b.y)}; }
+});
+stage.addEventListener('pointermove',e=>{
+  if(!pts.has(e.pointerId)) return;
+  const p=pts.get(e.pointerId); p.x=e.clientX; p.y=e.clientY;
+  if(pts.size===2&&pinch){ const [a,b]=[...pts.values()], d=Math.hypot(a.x-b.x,a.y-b.y), r=stage.getBoundingClientRect();
+    zoomAt(d/pinch.d,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top); pinch.d=d; dragMoved=true; return; }
+  const dx=e.clientX-last.x, dy=e.clientY-last.y;
+  if(!dragMoved&&Math.hypot(dx,dy)<5) return;
+  if(!dragMoved){ dragMoved=true; stage.classList.add('dragging'); try{stage.setPointerCapture(e.pointerId);}catch(_){} world.classList.remove('glide'); }
+  view.x+=dx; view.y+=dy; last={x:e.clientX,y:e.clientY}; applyView();
+});
+const up=e=>{ pts.delete(e.pointerId); if(pts.size<2) pinch=null; if(!pts.size){ stage.classList.remove('dragging'); setTimeout(()=>dragMoved=false,0); } };
+stage.addEventListener('pointerup',up); stage.addEventListener('pointercancel',up);
+stage.addEventListener('wheel',e=>{ e.preventDefault(); const r=stage.getBoundingClientRect();
+  if(e.ctrlKey||e.metaKey) zoomAt(Math.exp(-e.deltaY*0.01),e.clientX-r.left,e.clientY-r.top);
+  else { world.classList.remove('glide'); view.x-=e.deltaX; view.y-=e.deltaY; applyView(); } },{passive:false});
+
+/* ── вид «Шкала» ── */
+const app=document.querySelector('.app'), lineEl=document.getElementById('line');
+let mode='map', lineBuilt=false, lineSel=null;
+function renderLine(){
+  const cell=(p,inner,cls='')=>`<div class="lc ${cls}" data-col="${p.id}" style="--ph:var(${p.tone})">${inner}</div>`;
+  let h=`<div class="lgrid"><div class="ll"></div>`;
+  h+=PHASES.map(p=>cell(p,`<span class="k">${esc(p.chip)}</span><small>${esc(p.dates)}</small><b>${esc(p.title)}</b>`,'lh')).join('');
+  h+=`<div class="ll">Раунд</div>`+[0,1,2].map(r=>`<div class="lround" style="grid-column:span ${PHASES.filter(p=>p.round===r).length}"><b>${ROUNDS[r].name}</b> · ${ROUNDS[r].sub}</div>`).join('');
+  LANES.forEach(([k,l])=>{ h+=`<div class="ll">${l}</div>`+PHASES.map(p=>cell(p,esc(p.lanes[k]))).join(''); });
+  h+=`<div class="lsec">Лестница роста<small>плановые цифры, уточним после первого месяца</small></div>`;
+  METRICS.forEach(([k,l])=>{
+    const max=Math.max(...PHASES.map(p=>p.m[k]));
+    h+=`<div class="ll">${l}</div>`+PHASES.map(p=>cell(p,`<div class="bw"><div class="bar" style="height:${max?p.m[k]/max*100:0}%"></div><span class="bv">${fmtM(k,p.m[k])}</span></div>`)).join('');
+  });
+  h+=`<div class="ll">Модель дохода</div>`+PHASES.map(p=>cell(p,`<span class="pill">${esc(p.m.model)}</span>`)).join('');
+  h+=`<div class="lsec">Путь товара<small>нажмите на колонку, чтобы увидеть цепочку этапа справа</small></div></div>
+  <p class="lnote">Колонки одной ширины: неделя занимает столько же места, сколько полгода, чтобы первый месяц было удобно читать.</p>`;
+  lineEl.innerHTML=h; lineBuilt=true;
+}
+function selectLine(id,scroll){
+  lineSel=id; select(id);
+  lineEl.querySelectorAll('[data-col]').forEach(c=>c.classList.toggle('sel',c.dataset.col===id));
+  if(scroll){ const c=lineEl.querySelector(`.lh[data-col="${id}"]`); c&&c.scrollIntoView({behavior:reduce?'auto':'smooth',inline:'center',block:'nearest'}); }
+}
+lineEl.addEventListener('click',e=>{ const c=e.target.closest('[data-col]'); if(c) selectLine(c.dataset.col); });
+function setMode(m){
+  mode=m; app.dataset.view=m; stage.hidden=m!=='map'; lineEl.hidden=m!=='line';
+  document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.view===m));
+  if(m==='line'){ if(!lineBuilt) renderLine(); const n=nodes.get(selected); const pid=n.type==='phase'?n.id:(n.phase?n.phase.id:'w1'); selectLine(pid); }
+  try{ localStorage.setItem('kut-view',m); }catch(_){}
+}
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setMode(b.dataset.view));
+
+/* ── показ по слайдам ── */
+const showEl=document.getElementById('show'), showBody=document.getElementById('show-body');
+const SLIDES=1+PHASES.length; let slide=0, lastFocus=null;
+function slideHTML(i){
+  if(i===0) return `<div class="slide"><div class="p-k"><span>КУТ АЗЫК · рабочее название</span><span>для партнёров</span></div>
+    <h2>Овощи с оптового рынка до подъезда, дешевле магазина у дома</h2>
+    <div class="s-grid three">
+      <div class="big-box"><b>Проблема</b><span>В магазинах у дома овощи на 50–70% дороже, чем у фермера. На рынок нужно ехать: время, бензин, пробки.</span></div>
+      <div class="big-box"><b>Решение</b><span>Закупаем на Сарыөзене, потом напрямую у фермеров. Заказ приезжает в дом, выдача через домком и агентов.</span></div>
+      <div class="big-box"><b>Доход</b><span>Сначала наценка на перепродаже. Потом комиссия с фермера и плата за доставку на маркетплейсе.</span></div>
+    </div>
+    <div><h3>Путь на год</h3>${flowHTML(PHASES.map(p=>[p.chip,p.title]),null,false)}</div>
+    <div><h3>Раунды</h3><div class="s-grid three">${Object.values(ROUNDS).map(r=>`<div class="big-box"><b>${r.name} · ${r.sub}</b><span>${r.text}</span></div>`).join('')}</div></div>
+  </div>`;
+  const p=PHASES[i-1];
+  return `<div class="slide" style="--ph:var(${p.tone})">${phaseHead(p)}
+    <h2>${esc(p.title)}</h2><p class="goal">${esc(p.goal)}</p>
+    <div><h3>Путь товара</h3>${flowHTML(p.flow,p.tone,false)}</div>
+    <div><h3>Цифры этапа, план</h3>${metricsHTML(p)}</div>
+    <div class="s-grid">
+      <div><h3>Что делаем</h3><dl class="lanes">${LANES.map(([k,l])=>`<dt>${l}</dt><dd>${esc(p.lanes[k])}</dd>`).join('')}</dl></div>
+      <div><h3>Переходим дальше, если</h3><ul>${p.gate.map(g=>`<li>${esc(g)}</li>`).join('')}</ul></div>
+    </div></div>`;
+}
+function renderSlide(){
+  showBody.innerHTML=slideHTML(slide); showBody.scrollTop=0;
+  document.getElementById('show-count').textContent=`${slide+1} / ${SLIDES}`;
+  document.getElementById('show-dots').innerHTML=Array.from({length:SLIDES},(_,i)=>`<button type="button" data-s="${i}" class="${i===slide?'on':''}" aria-label="Слайд ${i+1}"></button>`).join('');
+  document.getElementById('show-prev').disabled=slide===0;
+  document.getElementById('show-next').textContent=slide===SLIDES-1?'Закончить':'Дальше →';
+}
+function openShow(i){ lastFocus=document.activeElement; slide=i||0; showEl.hidden=false; renderSlide(); document.getElementById('show-next').focus(); }
+function closeShow(){ showEl.hidden=true; if(location.hash==='#show') history.replaceState(null,'',location.pathname+location.search); lastFocus&&lastFocus.focus&&lastFocus.focus(); }
+function go(d){ const n=slide+d; if(n<0) return; if(n>=SLIDES){ closeShow(); return; } slide=n; renderSlide(); }
+document.getElementById('b-show').onclick=()=>{ const n=nodes.get(selected); openShow(n.type==='phase'?PHASES.indexOf(n.data)+1:0); };
+document.getElementById('show-close').onclick=closeShow;
+document.getElementById('show-prev').onclick=()=>go(-1);
+document.getElementById('show-next').onclick=()=>go(1);
+document.getElementById('show-dots').addEventListener('click',e=>{ const b=e.target.closest('[data-s]'); if(b){ slide=+b.dataset.s; renderSlide(); } });
+document.addEventListener('keydown',e=>{ if(showEl.hidden) return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){ e.preventDefault(); go(1); }
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); go(-1); }
+  else if(e.key==='Escape') closeShow(); });
+let sx=null;
+showBody.addEventListener('pointerdown',e=>{ sx=e.clientX; });
+showBody.addEventListener('pointerup',e=>{ if(sx==null) return; const dx=e.clientX-sx; sx=null; if(Math.abs(dx)>60&&e.pointerType!=='mouse') go(dx<0?1:-1); });
+
+/* ── старт ── */
+const mobile=matchMedia('(max-width: 900px)').matches;
+layout();
+if(mobile){ panel.hidden=true; } else renderPanel(ROOT);
+refresh(ROOT); markChips();
+const START_S=mobile?0.7:0.85;
+fit(START_S,false);
+document.fonts&&document.fonts.ready.then(()=>{ layout(); fit(START_S,false); });
+let savedView=null; try{ savedView=localStorage.getItem('kut-view'); }catch(_){}
+if(location.hash==='#line'||savedView==='line') setMode('line');
+if(location.hash==='#show') openShow(0);
+</script>
+
+</body></html>
